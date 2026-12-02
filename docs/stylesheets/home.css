@@ -1640,6 +1640,156 @@
     color: #7ddbb3;
 }
 
+/* Packages: the tools on PyPI, npm, Homebrew and Docker */
+
+.cl-pkg {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+    gap: 72px;
+    align-items: center;
+}
+
+.cl-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 56px;
+    margin: 34px 0 30px;
+}
+
+.cl-facts > div {
+    margin: 0;
+}
+
+.cl-facts dt {
+    color: var(--cl-ink);
+    font-family: var(--cl-display);
+    font-size: 40px;
+    font-weight: 780;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+.cl-facts dd {
+    margin: 8px 0 0;
+    color: var(--cl-muted);
+    font-size: 14.5px;
+    font-weight: 500;
+}
+
+.cl-code--shell {
+    font-variant-ligatures: none;
+    line-height: 26px;
+}
+
+.cl-code .c {
+    color: #8a8fac;
+}
+
+.cl-code .p {
+    color: #7ddbb3;
+    user-select: none;
+}
+
+.cl-wheels {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 64px;
+}
+
+.cl-wheel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px 22px 20px;
+    background: var(--cl-soft);
+    border: 1px solid var(--cl-line);
+    border-radius: 16px;
+    color: var(--cl-ink);
+    transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.cl-wheel:hover {
+    border-color: var(--cl-primary);
+    box-shadow: 0 18px 40px -28px rgba(43, 54, 133, 0.55);
+    transform: translateY(-2px);
+}
+
+.cl-wheel__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.cl-wheel__badge {
+    padding: 2px 9px;
+    background: var(--cl-primary-tint);
+    border-radius: 999px;
+    color: var(--cl-deep);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.cl-wheel__range {
+    color: var(--cl-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cl-wheel__name {
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+    font-family: var(--cl-mono);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.cl-wheel__text {
+    flex-grow: 1;
+    color: var(--cl-ink-2);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.cl-wheel__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--cl-primary);
+    font-size: 14.5px;
+    font-weight: 650;
+}
+
+.cl-wheel:hover .cl-wheel__more {
+    color: var(--cl-deep);
+}
+
+@media screen and (max-width: 1199px) {
+    .cl-wheels {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media screen and (max-width: 999px) {
+    .cl-pkg {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+    }
+}
+
+@media screen and (max-width: 640px) {
+    .cl-wheels {
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: 40px;
+    }
+
+    .cl-facts dt {
+        font-size: 32px;
+    }
+}
+
 /* Sponsor band */
 
 .cl-sponsor {

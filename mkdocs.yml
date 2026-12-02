@@ -12,6 +12,7 @@ exclude_docs: |
 nav:
   - Home: index.md
   - Get started: getting-started.md
+  - Packages: packages.md
   - Playground: playground.md
   - Other CI: other-ci.md
   - AI coding agents: ai-coding-agents.md

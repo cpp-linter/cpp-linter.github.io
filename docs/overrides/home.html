@@ -14,6 +14,7 @@
   {% set links = [
     ("Get started", "getting-started/" | url),
     ("Tools", "#tools"),
+    ("Packages", "packages/" | url),
     ("Playground", "playground/" | url),
     ("Why cpp-linter", "why-cpp-linter/" | url),
     ("Showcase", "showcase/" | url),
@@ -169,7 +170,7 @@
       },
       {
         "title": "Just the clang tools", "name": "clang-tools", "icon": "octicons/package-24",
-        "text": "clang-format, clang-tidy and friends for LLVM 12 to 23 via pip, npm or asdf, plus Docker images (up to 22) and a macOS Homebrew tap (19 to 23).",
+        "text": "clang-format, clang-tidy and the LLVM tools around them, for LLVM 12 to 23, from PyPI, npm, Homebrew, asdf or Docker.",
         "code": "pip install clang-tools\nclang-tools install clang-format clang-tidy --version 21",
         "href": "https://cpp-linter.github.io/clang-tools-pip/", "cta": "Read the docs",
       },
@@ -233,6 +234,54 @@
               </li>
             {% endfor %}
           </ol>
+        </div>
+      </div>
+    </section>
+
+    {% set packages = [
+      ("clang-include-cleaner", "Finds unused and missing #include directives.", "LLVM 22–23", "clang-include-cleaner"),
+      ("clang-apply-replacements", "Applies the fixes clang-tidy exports to your sources.", "LLVM 16–23", "clang-apply-replacements"),
+      ("llvm-cov", "llvm-cov and llvm-profdata, for source-based code coverage.", "LLVM 12–23", "llvm-cov"),
+      ("ccache-bin", "ccache, the compiler cache, from ccache's own release binaries.", "ccache 4", "ccache-bin"),
+    ] %}
+    <section class="cl-band cl-band--white" id="packages">
+      <div class="cl-wrap">
+        <div class="cl-pkg">
+          <div>
+            <p class="cl-eyebrow">Also from cpp-linter</p>
+            <h2 class="cl-h2">The tools themselves, for any package manager</h2>
+            <p class="cl-sub">We build clang-format, clang-tidy and the LLVM tools around them as static binaries, then publish the same files to PyPI, npm, Homebrew, asdf and Docker. Install the version you pin, with no LLVM to install and nothing to compile.</p>
+            <dl class="cl-facts">
+              <div><dt>12–23</dt><dd>LLVM versions</dd></div>
+              <div><dt>6</dt><dd>platforms</dd></div>
+              <div><dt>540k+</dt><dd>binary downloads</dd></div>
+            </dl>
+            <a class="cl-link" href="{{ 'packages/' | url }}">See every package {{ arrow }}</a>
+          </div>
+          <div class="cl-window">
+            <div class="cl-window__bar">
+              <span class="cl-window__file">LLVM 22 from four package managers</span>
+            </div>
+<pre class="cl-code cl-code--shell"><span class="c"># PyPI: pip, uv, pipx</span>
+<span class="p">$</span> pip install <span class="s">"llvm-cov==22.*"</span>
+<span class="p">$</span> uv tool install <span class="s">"clang-include-cleaner==22.*"</span>
+<span class="c"># npm</span>
+<span class="p">$</span> npm install -D <span class="s">@cpp-linter/clang-tidy@22</span>
+<span class="c"># Homebrew</span>
+<span class="p">$</span> brew install <span class="s">cpp-linter/tap/clang-format@22</span>
+<span class="c"># Docker</span>
+<span class="p">$</span> docker pull <span class="s">ghcr.io/cpp-linter/clang-tools:22</span></pre>
+          </div>
+        </div>
+        <div class="cl-wheels">
+          {% for name, text, range, pypi in packages %}
+            <a class="cl-wheel" href="https://pypi.org/project/{{ pypi }}/">
+              <span class="cl-wheel__top"><span class="cl-wheel__badge">PyPI</span><span class="cl-wheel__range">{{ range }}</span></span>
+              <code class="cl-wheel__name">{{ name }}</code>
+              <span class="cl-wheel__text">{{ text }}</span>
+              <span class="cl-wheel__more">View on PyPI {{ arrow }}</span>
+            </a>
+          {% endfor %}
         </div>
       </div>
     </section>
@@ -457,6 +506,7 @@
           <a href="https://github.com/cpp-linter/cpp-linter-hooks">pre-commit hooks</a>
           <a href="https://cpp-linter.github.io/cpp-linter/">Python CLI</a>
           <a href="https://cpp-linter.github.io/clang-tools-pip/">clang-tools</a>
+          <a href="{{ 'packages/#python-wheels' | url }}">Python wheels</a>
           <a href="https://cpp-linter.github.io/clang-tools-static-binaries/">Static binaries</a>
           <a href="https://github.com/cpp-linter/clang-tools-npm">npm packages</a>
           <a href="https://github.com/cpp-linter/clang-tools-docker">Docker images</a>
