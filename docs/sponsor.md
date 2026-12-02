@@ -1,7 +1,5 @@
 ---
 description: Sponsor cpp-linter through GitHub Sponsors or Open Collective. Sponsor tiers include your logo on the website and READMEs and thanks in release notes.
-hide:
-  - navigation
 ---
 
 # Sponsor cpp-linter

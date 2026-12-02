@@ -11,17 +11,20 @@ exclude_docs: |
 
 nav:
   - Home: index.md
-  - Get started: getting-started.md
-  - Packages: packages.md
+  - Docs:
+      - Get started: getting-started.md
+      - Packages: packages.md
+      - Other CI: other-ci.md
+      - AI coding agents: ai-coding-agents.md
   - Playground: playground.md
-  - Other CI: other-ci.md
-  - AI coding agents: ai-coding-agents.md
-  - Why cpp-linter: why-cpp-linter.md
-  - Showcase: showcase.md
+  - Why cpp-linter:
+      - Why cpp-linter: why-cpp-linter.md
+      - Showcase: showcase.md
   - Blog:
       - blog/index.md
-  - Community: discussion.md
-  - Sponsor: sponsor.md
+  - Community:
+      - Discussions: discussion.md
+      - Sponsor: sponsor.md
 
 theme:
   name: material

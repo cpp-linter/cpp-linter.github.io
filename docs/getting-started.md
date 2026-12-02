@@ -1,8 +1,6 @@
 ---
 title: Get started
 description: Set up cpp-linter-action, the cpp-linter pre-commit hooks, the cpp-linter command or the clang tools, with the LLVM version you pin.
-hide:
-  - navigation
 ---
 
 # Get started

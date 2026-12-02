@@ -1,8 +1,6 @@
 ---
 title: C and C++ tools, packaged
 description: clang-include-cleaner, clang-apply-replacements, llvm-cov and ccache as Python wheels on PyPI, and clang-format and clang-tidy on npm, Homebrew, asdf and Docker, for LLVM 12 to 23 on six platforms.
-hide:
-  - navigation
 ---
 
 # C and C++ tools, packaged
@@ -15,10 +13,10 @@ compile.
 
 <div class="cl-stats" markdown>
 
-<div><strong>12–23</strong><span>LLVM versions, each at its newest release</span></div>
-<div><strong>6</strong><span>platforms: Linux, macOS and Windows on x86-64 and ARM64</span></div>
-<div><strong>540k+</strong><span>downloads of the static binaries</span></div>
-<div><strong>Attested</strong><span>each binary and wheel names the commit that built it</span></div>
+<div><strong>12–23</strong><span>LLVM versions</span></div>
+<div><strong>6</strong><span>platforms, x86-64 and ARM64</span></div>
+<div><strong>540k+</strong><span>binary downloads</span></div>
+<div><strong>Attested</strong><span>build provenance on every file</span></div>
 
 </div>
 
@@ -46,7 +44,7 @@ version is the tool's version, so `pip install "llvm-cov==22.*"` installs llvm-c
 
     ---
 
-    Applies the fixes that `clang-tidy --export-fixes` writes to your source files.
+    Applies the fixes clang-tidy exports to your source files.
 
     ```bash
     pip install clang-apply-replacements

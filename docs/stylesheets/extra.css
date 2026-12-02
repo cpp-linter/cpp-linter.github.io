@@ -65,7 +65,7 @@
 }
 
 .md-typeset .cl-stats strong {
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     font-weight: 750;
     line-height: 1.1;
     letter-spacing: -0.02em;
@@ -79,13 +79,19 @@
 
 /* Packages page: LLVM range beside a wheel's name */
 .md-typeset .cl-range {
-    float: right;
     padding: 0.05rem 0.45rem;
     background: var(--md-accent-fg-color--transparent);
     border-radius: 1rem;
     color: var(--md-default-fg-color--light);
     font-size: 0.62rem;
     font-weight: 600;
+}
+
+.md-typeset .cl-wheel-cards > ul > li > p:first-child {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
 }
 
 .md-typeset .cl-wheel-cards > ul > li > p:first-child strong {
