@@ -250,7 +250,7 @@ checks on the staged files at each commit, on the agent's machine and on yours:
 ```yaml title=".pre-commit-config.yaml"
 repos:
   - repo: https://github.com/cpp-linter/cpp-linter-hooks
-    rev: v1.9.0
+    rev: v1.10.0
     hooks:
       - id: clang-format
         args: [--style=file, --version=21]
