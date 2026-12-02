@@ -27,6 +27,7 @@ Set the same LLVM version in each tool, and laptops and CI run the same major re
 | Locally or in other CI | cpp-linter, the Python command behind the action | <https://cpp-linter.github.io/cpp-linter/> |
 | Just the clang tools, by LLVM version | clang-tools (pip), npm, asdf, Docker, Homebrew | <https://cpp-linter.github.io/clang-tools-pip/> |
 | Static clang-format and clang-tidy binaries | clang-tools-static-binaries | <https://cpp-linter.github.io/clang-tools-static-binaries/> |
+| LLVM tools and ccache as Python wheels, plus npm, Homebrew, asdf and Docker | clang-include-cleaner, clang-apply-replacements, llvm-cov, ccache-bin and more | <https://cpp-linter.github.io/packages/> |
 | Version 2, a rewrite in Rust (release candidates) | cpp-linter-rs | <https://cpp-linter.github.io/cpp-linter-rs/> |
 
 The action and clang-tools cover LLVM 12 to 23. The clang-tidy pre-commit hook covers LLVM 13 to 23.

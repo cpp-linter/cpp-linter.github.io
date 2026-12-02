@@ -1,8 +1,6 @@
 ---
 title: Get started
 description: Set up cpp-linter-action, the cpp-linter pre-commit hooks, the cpp-linter command or the clang tools, with the LLVM version you pin.
-hide:
-  - navigation
 ---
 
 # Get started
@@ -132,6 +130,8 @@ Ubuntu's packages and are no longer rebuilt. The same images are on Docker Hub a
 `xianpengshen/clang-tools`.
 
 Single tools are also on PyPI as Python wheels: `clang-format` and `clang-tidy` (the wheels
-cpp-linter-hooks installs), [clang-apply-replacements](https://pypi.org/project/clang-apply-replacements/)
-(LLVM 16 to 23) and [clang-include-cleaner](https://pypi.org/project/clang-include-cleaner/)
-(LLVM 22 and 23).
+cpp-linter-hooks installs), and from cpp-linter
+[clang-include-cleaner](https://pypi.org/project/clang-include-cleaner/),
+[clang-apply-replacements](https://pypi.org/project/clang-apply-replacements/),
+[llvm-cov](https://pypi.org/project/llvm-cov/) and [ccache-bin](https://pypi.org/project/ccache-bin/).
+[C and C++ tools, packaged](packages.md) lists every package, with the LLVM versions each one has.

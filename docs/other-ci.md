@@ -1,8 +1,6 @@
 ---
 title: Other CI systems
 description: Run clang-format and clang-tidy on the files a branch changes in GitLab CI, Jenkins, Azure Pipelines and Bitbucket Pipelines, with the cpp-linter command.
-hide:
-  - navigation
 ---
 
 # Other CI systems

@@ -1,8 +1,6 @@
 ---
 title: Who uses cpp-linter
 description: Open-source projects that run cpp-linter-action, ranked by GitHub stars, and some that use cpp-linter-hooks.
-hide:
-  - navigation
 ---
 
 # Who uses cpp-linter

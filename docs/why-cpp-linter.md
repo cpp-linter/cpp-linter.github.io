@@ -1,8 +1,6 @@
 ---
 title: Why cpp-linter?
 description: How cpp-linter compares with other clang-format and clang-tidy GitHub Actions and pre-commit hooks, and how to migrate.
-hide:
-  - navigation
 ---
 
 # Why cpp-linter?

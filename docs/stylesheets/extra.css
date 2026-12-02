@@ -46,3 +46,117 @@
 .md-typeset .compare table:not([class]) td:first-child {
     font-weight: 600;
 }
+
+/* Packages page: the numbers under the title */
+.md-typeset .cl-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.8rem;
+    margin: 1.6em 0 0.4em;
+}
+
+.md-typeset .cl-stats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--md-default-fg-color--lightest);
+    border-radius: 0.6rem;
+}
+
+.md-typeset .cl-stats strong {
+    font-size: 1.3rem;
+    font-weight: 750;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.md-typeset .cl-stats span {
+    color: var(--md-default-fg-color--light);
+    font-size: 0.68rem;
+    line-height: 1.45;
+}
+
+/* Packages page: LLVM range beside a wheel's name */
+.md-typeset .cl-range {
+    padding: 0.05rem 0.45rem;
+    background: var(--md-accent-fg-color--transparent);
+    border-radius: 1rem;
+    color: var(--md-default-fg-color--light);
+    font-size: 0.62rem;
+    font-weight: 600;
+}
+
+.md-typeset .cl-wheel-cards > ul > li > p:first-child {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+}
+
+.md-typeset .cl-wheel-cards > ul > li > p:first-child strong {
+    font-family: var(--md-code-font-family);
+}
+
+/* Packages page: LLVM release -> static binaries -> package managers */
+.md-typeset .cl-flow {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.6rem;
+    margin: 1.2em 0;
+}
+
+.md-typeset .cl-flow__step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--md-default-fg-color--lightest);
+    border-radius: 0.6rem;
+}
+
+.md-typeset .cl-flow__step + .cl-flow__step::before {
+    position: absolute;
+    top: 50%;
+    left: -1.25rem;
+    color: var(--md-default-fg-color--light);
+    content: "→";
+    transform: translateY(-50%);
+}
+
+.md-typeset .cl-flow__step--main {
+    border-color: var(--md-primary-fg-color);
+    box-shadow: inset 0 0 0 1px var(--md-primary-fg-color);
+}
+
+.md-typeset .cl-flow__label {
+    color: var(--md-default-fg-color--light);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.md-typeset .cl-flow__step > span:last-child {
+    color: var(--md-default-fg-color--light);
+    font-size: 0.68rem;
+}
+
+@media screen and (max-width: 44.9375em) {
+    .md-typeset .cl-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .md-typeset .cl-flow {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.4rem;
+    }
+
+    .md-typeset .cl-flow__step + .cl-flow__step::before {
+        top: -1.15rem;
+        left: 1rem;
+        content: "↓";
+        transform: none;
+    }
+}

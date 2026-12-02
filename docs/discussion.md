@@ -1,8 +1,6 @@
 ---
 title: Community
 description: Where to ask about cpp-linter, report bugs and security problems, and contribute.
-hide:
-  - navigation
 ---
 
 # Community
