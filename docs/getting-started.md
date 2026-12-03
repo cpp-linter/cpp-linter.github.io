@@ -123,8 +123,8 @@ have, and explains how to check a download.
 | [Docker images](https://github.com/cpp-linter/clang-tools-docker) | 7 to 23 | Docker on x86-64 and ARM64 | `docker pull ghcr.io/cpp-linter/clang-tools:21` |
 
 The static binaries include clang-format, clang-tidy, clang-query, clang-apply-replacements,
-clang-include-cleaner (LLVM 18 and later), clang-scan-deps, llvm-cov, llvm-profdata and
-llvm-symbolizer. The Docker images for LLVM 12 to 23 are built from these static binaries, with
+clang-include-cleaner and clangd (LLVM 18 and later), clang-scan-deps, llvm-cov, llvm-profdata
+and llvm-symbolizer. The Docker images for LLVM 12 to 23 are built from these static binaries, with
 clang's builtin headers and the C and C++ standard library headers; the images for 7 to 11 carry
 Ubuntu's packages and are no longer rebuilt. The same images are on Docker Hub as
 `xianpengshen/clang-tools`.
@@ -133,5 +133,6 @@ Single tools are also on PyPI as Python wheels: `clang-format` and `clang-tidy` 
 cpp-linter-hooks installs), and from cpp-linter
 [clang-include-cleaner](https://pypi.org/project/clang-include-cleaner/),
 [clang-apply-replacements](https://pypi.org/project/clang-apply-replacements/),
-[llvm-cov](https://pypi.org/project/llvm-cov/) and [ccache-bin](https://pypi.org/project/ccache-bin/).
+[llvm-cov](https://pypi.org/project/llvm-cov/), [clangd-bin](https://pypi.org/project/clangd-bin/)
+and [ccache-bin](https://pypi.org/project/ccache-bin/).
 [C and C++ tools, packaged](packages.md) lists every package, with the LLVM versions each one has.

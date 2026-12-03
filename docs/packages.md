@@ -1,6 +1,6 @@
 ---
 title: C and C++ tools, packaged
-description: clang-include-cleaner, clang-apply-replacements, llvm-cov and ccache as Python wheels on PyPI, and clang-format and clang-tidy on npm, Homebrew, asdf and Docker, for LLVM 12 to 23 on six platforms.
+description: clang-include-cleaner, clang-apply-replacements, llvm-cov, clangd and ccache as Python wheels on PyPI, and clang-format and clang-tidy on npm, Homebrew, asdf and Docker, for LLVM 12 to 23 on six platforms.
 ---
 
 # C and C++ tools, packaged
@@ -65,6 +65,19 @@ version is the tool's version, so `pip install "llvm-cov==22.*"` installs llvm-c
 
     [PyPI](https://pypi.org/project/llvm-cov/) ·
     [GitHub](https://github.com/cpp-linter/llvm-cov-wheel)
+
+-   **clangd-bin** <span class="cl-range">LLVM 18–22</span>
+
+    ---
+
+    `clangd`, the C and C++ language server, for editors and coding agents.
+
+    ```bash
+    pip install clangd-bin
+    ```
+
+    [PyPI](https://pypi.org/project/clangd-bin/) ·
+    [GitHub](https://github.com/cpp-linter/clangd-wheel)
 
 -   **ccache-bin** <span class="cl-range">ccache 4</span>
 
