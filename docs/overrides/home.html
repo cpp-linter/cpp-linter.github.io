@@ -30,6 +30,12 @@
         {% endfor %}
       </div>
       <div class="cl-header__actions">
+        {#- The light/dark toggle of the docs pages. Without it the home page
+            would stay light even when the system or the reader picked dark. -#}
+        {% if config.theme.palette and not config.theme.palette is mapping %}
+          {% include "partials/palette.html" %}
+          {% include "partials/javascripts/palette.html" %}
+        {% endif %}
         {% if "material/search" in config.plugins %}
           {% set search = config.plugins["material/search"] | attr("config") %}
           {% if search.enabled %}
@@ -203,7 +209,7 @@
       ("octicons/git-pull-request-24", "On the pull request", "cpp-linter-action", "version: '21'", "Checks the files the pull request changes and annotates the findings."),
       ("octicons/terminal-24", "In other CI", "cpp-linter", "--version=21", "The same checks as one Python command. Install LLVM 21 first: without it, --version=21 falls back to whatever clang-format is on PATH."),
     ] %}
-    <section class="cl-band cl-band--indigo">
+    <section class="cl-band cl-band--night">
       <div class="cl-wrap">
         <div class="cl-intro">
           <div>
