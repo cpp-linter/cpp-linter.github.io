@@ -283,6 +283,9 @@ list_platforms() {
 
 # Main function
 main() {
+    warn "cpp-linter/clang-tools-wheel is archived and gets no new releases."
+    warn "Install from PyPI instead: pip install clang-format clang-tidy"
+
     local tool=""
     local version=""
     local output_dir="."
