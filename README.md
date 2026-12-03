@@ -31,8 +31,9 @@ without updating those repositories:
   It carries the site's look (colors, header, fonts), so a change to it changes all of them.
 - `docs/fonts/`, served under `https://cpp-linter.github.io/fonts/`, holds the fonts that
   `shared.css` declares (SIL Open Font License 1.1). Keep the file names in sync with it.
-- `docs/install-wheel.sh`, served at <https://cpp-linter.github.io/install-wheel.sh>, is used by
-  the clang-tools-wheel README and its release workflow.
+- `docs/install-wheel.sh`, served at <https://cpp-linter.github.io/install-wheel.sh>, downloads
+  wheels from the releases of the archived clang-tools-wheel repository. It stays so that old
+  links keep working, and it points users to `pip install clang-format clang-tidy`.
 
 ## Contributing
 
