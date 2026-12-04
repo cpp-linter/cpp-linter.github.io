@@ -1,6 +1,6 @@
 ---
 title: C and C++ tools, packaged
-description: clang-include-cleaner, clang-apply-replacements, llvm-cov, clangd and ccache as Python wheels on PyPI, and clang-format and clang-tidy on npm, Homebrew, asdf and Docker, for LLVM 12 to 23 on six platforms.
+description: clang-include-cleaner, clang-apply-replacements, llvm-cov, clangd, ccache and include-what-you-use as Python wheels on PyPI, and clang-format and clang-tidy on npm, Homebrew, asdf and Docker, for LLVM 12 to 23 on six platforms.
 ---
 
 # C and C++ tools, packaged
@@ -38,7 +38,7 @@ version is the tool's version, so `pip install "llvm-cov==22.*"` installs llvm-c
     ```
 
     [PyPI](https://pypi.org/project/clang-include-cleaner/) ·
-    [GitHub](https://github.com/cpp-linter/clang-include-cleaner-wheel)
+    [GitHub](https://github.com/cpp-linter/wheels/tree/main/packages/clang-include-cleaner)
 
 -   **clang-apply-replacements** <span class="cl-range">LLVM 16–23</span>
 
@@ -51,7 +51,7 @@ version is the tool's version, so `pip install "llvm-cov==22.*"` installs llvm-c
     ```
 
     [PyPI](https://pypi.org/project/clang-apply-replacements/) ·
-    [GitHub](https://github.com/cpp-linter/clang-apply-replacements-wheel)
+    [GitHub](https://github.com/cpp-linter/wheels/tree/main/packages/clang-apply-replacements)
 
 -   **llvm-cov** <span class="cl-range">LLVM 12–23</span>
 
@@ -64,9 +64,9 @@ version is the tool's version, so `pip install "llvm-cov==22.*"` installs llvm-c
     ```
 
     [PyPI](https://pypi.org/project/llvm-cov/) ·
-    [GitHub](https://github.com/cpp-linter/llvm-cov-wheel)
+    [GitHub](https://github.com/cpp-linter/wheels/tree/main/packages/llvm-cov)
 
--   **clangd-bin** <span class="cl-range">LLVM 18–22</span>
+-   **clangd-bin** <span class="cl-range">LLVM 18–23</span>
 
     ---
 
@@ -77,7 +77,7 @@ version is the tool's version, so `pip install "llvm-cov==22.*"` installs llvm-c
     ```
 
     [PyPI](https://pypi.org/project/clangd-bin/) ·
-    [GitHub](https://github.com/cpp-linter/clangd-wheel)
+    [GitHub](https://github.com/cpp-linter/wheels/tree/main/packages/clangd-bin)
 
 -   **ccache-bin** <span class="cl-range">ccache 4</span>
 
@@ -90,13 +90,27 @@ version is the tool's version, so `pip install "llvm-cov==22.*"` installs llvm-c
     ```
 
     [PyPI](https://pypi.org/project/ccache-bin/) ·
-    [GitHub](https://github.com/cpp-linter/ccache-wheel)
+    [GitHub](https://github.com/cpp-linter/wheels/tree/main/packages/ccache-bin)
+
+-   **include-what-you-use** <span class="cl-range">IWYU 0.27</span>
+
+    ---
+
+    Tells you which `#include` lines a file needs, with `iwyu_tool.py` and `fix_includes.py`.
+
+    ```bash
+    pip install include-what-you-use
+    ```
+
+    [PyPI](https://pypi.org/project/include-what-you-use/) ·
+    [GitHub](https://github.com/cpp-linter/wheels/tree/main/packages/include-what-you-use)
 
 </div>
 
 Every wheel:
 
-- holds the tool's binary unchanged, plus clang's builtin headers when the tool parses code;
+- holds the tool's binary unchanged, plus clang's builtin headers when the tool parses code
+  (include-what-you-use, which upstream ships as source code only, is built from source in CI);
 - contains no Python code, so it works with any Python 3, and is tested with pip, uv,
   `uv tool install` and `pip install --user` on every platform before it is released;
 - has Linux wheels for glibc 2.17 and later and for musl, so it also installs on Alpine;
@@ -151,7 +165,7 @@ A new LLVM release starts a build of the
 platforms. When it is published, a bot opens the update pull request for each wheel, and the new
 wheels are released once they pass their tests on every platform. So an LLVM version runs the same
 `clang-tidy` whether it comes from clang-tools, npm, Homebrew, asdf or Docker. The build and
-release workflows the wheels share are in [cpp-linter/wheels](https://github.com/cpp-linter/wheels).
+release workflows of every wheel are in [cpp-linter/wheels](https://github.com/cpp-linter/wheels).
 
 ## Check what you install
 
@@ -160,8 +174,8 @@ GitHub CLI:
 
 ```bash
 gh attestation verify clang-format-22_linux-amd64 --repo cpp-linter/clang-tools-static-binaries
-pip download --no-deps "llvm-cov==22.*"
-gh attestation verify llvm_cov-*.whl --repo cpp-linter/llvm-cov-wheel
+pip download --no-deps "clangd-bin==23.*"
+gh attestation verify clangd_bin-*.whl --repo cpp-linter/wheels
 ```
 
 The static binaries also come with `SHA512SUMS`. Their
