@@ -54,8 +54,9 @@ jobs:
   both. `auto-fix` commits the clang-format fixes to the branch and needs `contents: write`.
 - The action does not fail the job by itself; the last step does, using the `checks-failed`
   output.
-- Pull requests from forks get a read-only token: annotations still appear, but reviews are not
-  posted, and `thread-comments` would fail the step. Draft pull requests get no review.
+- Pull requests from forks get a read-only token: annotations still appear, but reviews and
+  `thread-comments` are not posted. The [PR comments from forks](https://cpp-linter.github.io/cpp-linter-action/examples/) recipe
+  posts the comment from a second workflow. Draft pull requests get no review.
 
 The [action docs](https://cpp-linter.github.io/cpp-linter-action/) list every input, output and
 permission. [Moving to cpp-linter](blog/posts/2026-09-12-moving-to-cpp-linter.md) shows a
