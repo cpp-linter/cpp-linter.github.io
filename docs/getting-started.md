@@ -134,6 +134,7 @@ Single tools are also on PyPI as Python wheels: `clang-format` and `clang-tidy` 
 cpp-linter-hooks installs), and from cpp-linter
 [clang-include-cleaner](https://pypi.org/project/clang-include-cleaner/),
 [clang-apply-replacements](https://pypi.org/project/clang-apply-replacements/),
-[llvm-cov](https://pypi.org/project/llvm-cov/), [clangd-bin](https://pypi.org/project/clangd-bin/)
-and [ccache-bin](https://pypi.org/project/ccache-bin/).
+[llvm-cov](https://pypi.org/project/llvm-cov/), [clangd-bin](https://pypi.org/project/clangd-bin/),
+[ccache-bin](https://pypi.org/project/ccache-bin/) and
+[include-what-you-use](https://pypi.org/project/include-what-you-use/).
 [C and C++ tools, packaged](packages.md) lists every package, with the LLVM versions each one has.
