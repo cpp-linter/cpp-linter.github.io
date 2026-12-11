@@ -18,7 +18,8 @@ pipx run nox -s docs-live  # preview with live reload
 
 The [Update versions](https://github.com/cpp-linter/cpp-linter.github.io/actions/workflows/update-versions.yml)
 workflow runs daily and opens a pull request when cpp-linter-hooks has a release newer than the
-`rev:` in the pages' examples. To do it by hand, run `python3 scripts/update-versions.py`. Blog
+`rev:` in the pages' examples; the pull request merges itself when the `build` check passes. To do
+it by hand, run `python3 scripts/update-versions.py`. Blog
 posts keep the version of the day they were written.
 
 ## Files other projects use

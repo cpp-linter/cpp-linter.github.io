@@ -12,7 +12,7 @@ jobs:
   update:
     runs-on: ubuntu-latest
     permissions:
-      # push the update branch and open the pull request
+      # without the App: push the update branch and open the pull request
       contents: write
       pull-requests: write
     steps:
@@ -25,10 +25,23 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
+      # The App's token makes GitHub run CI on the pull request, and lets
+      # auto-merge merge it as the App, which starts the deploy on main.
+      - name: Get a cpp-linter-publisher token
+        id: app
+        if: vars.RELEASE_APP_CLIENT_ID != ''
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write # push the branch, merge
+          permission-pull-requests: write # open the pull request, turn on auto-merge
+
       - name: Create Pull Request
+        id: pr
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ steps.app.outputs.token || github.token }}
           sign-commits: true
           commit-message: "docs: update the cpp-linter-hooks version in the examples"
           branch: auto-update-versions
@@ -41,3 +54,21 @@ jobs:
             documentation
           assignees: |
             ${{ github.actor }}
+
+      # Auto-merge waits for the checks that main's rules require, so it is
+      # turned on only when main requires one.
+      - name: Turn on auto-merge
+        if: steps.app.outputs.token != '' && steps.pr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ steps.pr.outputs.pull-request-number }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          checks=$(gh api "repos/$GH_REPO/rules/branches/$BRANCH" \
+            --jq '[.[] | select(.type == "required_status_checks") | .parameters.required_status_checks[]] | length')
+          if [ "$checks" -eq 0 ]; then
+            echo "::warning::$BRANCH requires no status check, so auto-merge stays off: merge #$PR by hand when CI passes, or require the \"build\" check in the ruleset."
+            exit 0
+          fi
+          gh pr merge "$PR" --auto --squash
