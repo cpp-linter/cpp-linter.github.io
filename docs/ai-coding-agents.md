@@ -1,9 +1,9 @@
 ---
-title: Use cpp-linter with AI coding agents
+title: Make AI coding agents run clang-format and clang-tidy
 description: Make clang-format and clang-tidy the check an AI coding agent runs after it edits C or C++ code, with configs for Claude Code, GitHub Copilot coding agent, AGENTS.md, pre-commit and pull requests.
 ---
 
-# Use cpp-linter with AI coding agents
+# Make AI coding agents run clang-format and clang-tidy
 
 An AI coding agent that edits C or C++ code can run the same checks a person does: it edits a
 file, runs `clang-format` and `clang-tidy` on what it changed, reads the findings and fixes them.
