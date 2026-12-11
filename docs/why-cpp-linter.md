@@ -10,7 +10,7 @@ one tool in one place, each with its own way of choosing the clang version. cpp-
 tools in pre-commit hooks, on the pull request and in other CI. Set the same LLVM version in each
 and they all run the same major release.
 
-## What the action does
+## What does cpp-linter-action do?
 
 cpp-linter-action runs `clang-format` and `clang-tidy` in one step. Annotations in the diff view
 are on by default (`file-annotations`); GitHub shows up to 10 warnings per step. Three more
@@ -41,9 +41,9 @@ The same tools run outside the action too. The pre-commit hooks in
 CLI runs from a script or another CI system; it expects the clang tools to be installed already
 and exits 0 even when checks fail. On a laptop, `clang-tools` installs the binaries.
 
-## How it compares
+## Which clang-format or clang-tidy action should I use?
 
-Checked on 2026-09-24 against each project's current README, `action.yml` and source. Follow the
+Checked on 2026-12-11 against each project's current README, `action.yml` and source. Follow the
 header links to verify a cell. ✓ yes · ✗ no · — not applicable.
 
 <!-- markdownlint-disable MD013 MD033 -->
@@ -60,7 +60,7 @@ header links to verify a cell. ✓ yes · ✗ no · — not applicable.
 | Job step summary | ✓ | on failure | ✗ | timings only | ✗ | ✗ | — |
 | Reviews or comments on fork PRs | comment via [`workflow_run`](https://cpp-linter.github.io/cpp-linter-action/examples/), no review | — | — | ✓ split workflow | ✓ `workflow_run` | ✓ `pull_request_target` | — |
 | Only changed files / lines | ✓ both | ✗ | ✗ | ✓ diff | changed lines only | ✓ lines | staged files |
-| Choose the LLVM version | [12–23, a path, or the runner's](https://cpp-linter.github.io/cpp-linter-action/inputs-outputs/#version) | 3–22 | 5–20 | 14, 17–21 | — | ✗ | via `rev` |
+| Choose the LLVM version | [12–23, a path, or the runner's](https://cpp-linter.github.io/cpp-linter-action/inputs-outputs/#version) | 3–23, 24 snapshot | 5–20 | 14, 17–21 | — | ✗ | via `rev` |
 | Installs the tools itself | ✓ | Docker run | Docker | Docker (2–3 min build) | ✗ | Docker | ✓ wheel |
 | Runners | Linux, macOS, Windows | Linux (Docker) | Linux (Docker) | Linux (Docker) | Linux | Linux (Docker) | — |
 | Compilation database input | ✓ `database` | — | — | ✓ `build_dir` | — | ✓ | — |
@@ -79,7 +79,7 @@ framework rather than a linter: it has no built-in clang-format or clang-tidy su
 wrapper plus an error-format definition. It is a good choice when you already run many linters
 through it.
 
-## When another tool is the better fit
+## When is another tool the better fit?
 
 If all you want is a red check when formatting is off, jidicula/clang-format-action is a single
 step with no required inputs. cpp-linter-action does the same with `tidy-checks: '-*'` plus a step
@@ -94,7 +94,7 @@ pull requests come from forks, clang-tidy-review's split workflow or clang-tidy-
 you lint many languages through one framework, reviewdog or MegaLinter fit better; neither ships
 clang-tidy support, and MegaLinter's C/C++ linters are clang-format, cpplint and cppcheck.
 
-## Migrating
+## How do I migrate?
 
 ### From jidicula/clang-format-action
 
