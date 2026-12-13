@@ -87,8 +87,10 @@ ParkPow, Potassco and others. GitHub
 [Grafana Beyla](https://github.com/grafana/beyla) and
 [OpenTelemetry .NET instrumentation](https://github.com/open-telemetry/opentelemetry-dotnet-instrumentation)
 fetch the [static clang binaries](https://cpp-linter.github.io/clang-tools-static-binaries/),
-[Ada](https://github.com/ada-url/ada) runs the [clang-tools image](https://github.com/cpp-linter/clang-tools-docker),
+[Ada](https://github.com/ada-url/ada) and [TiledArray](https://github.com/ValeevGroup/tiledarray) run the [clang-tools image](https://github.com/cpp-linter/clang-tools-docker),
 and [Apache Iceberg C++](https://github.com/apache/iceberg-cpp) runs the cpp-linter CLI.
+The [Munich Quantum Toolkit](https://github.com/munich-quantum-toolkit) runs cpp-linter-action
+from a [shared workflow](https://github.com/munich-quantum-toolkit/workflows) in its C++ projects.
 
 ## Add your project
 
