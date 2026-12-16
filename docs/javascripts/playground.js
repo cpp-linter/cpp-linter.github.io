@@ -250,7 +250,7 @@ function renderCommands() {
     - id: clang-format
       args: [--style=${style}, --version=${v}]`;
   ui.cmdAction.textContent = [
-    "- uses: cpp-linter/cpp-linter-action@v2",
+    "- uses: cpp-linter/cpp-linter-action@v3",
     "  with:",
     `    style: ${style}`,
     `    version: ${v}`,

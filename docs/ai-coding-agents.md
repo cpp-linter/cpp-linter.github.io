@@ -37,8 +37,9 @@ This puts `clang-format-21` and `clang-tidy-21` in `~/.local/bin` on Linux, with
 `clang-format` and `clang-tidy` links next to them. `pip install` into a virtual environment works
 as well.
 
-`'cpp-linter<2'` keeps the Python package this page describes. Version 2, a rewrite in Rust, is in
-release candidates and changes some options and outputs.
+`'cpp-linter<2'` keeps version 1, the Python package this page describes. Version 2
+(`pip install cpp-linter`) installs the clang tools itself and exits 1 on findings with
+`--strict`; see its [docs](https://cpp-linter.github.io/cpp-linter-rs/).
 
 clang-tidy needs the compiler flags of each file, from a `compile_commands.json`. With CMake:
 
@@ -271,7 +272,7 @@ covers the setup in more detail.
 
 The checks above run in the agent's environment, which you may not control.
 [cpp-linter-action](https://cpp-linter.github.io/cpp-linter-action/) runs on the pull request
-itself, so it checks every change whoever or whatever wrote it. With `tidy-review`, the findings
+itself, so it checks every change whoever or whatever wrote it. With `pr-review`, the findings
 are posted as a pull request review with suggested changes, which a person or the agent can apply.
 
 ```yaml title=".github/workflows/cpp-linter.yml"
@@ -292,32 +293,25 @@ jobs:
       - name: Generate compile_commands.json
         run: cmake -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 
-      - uses: cpp-linter/cpp-linter-action@v2
-        id: linter
+      - uses: cpp-linter/cpp-linter-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           version: '21'
-          style: file
-          tidy-checks: ''
           database: build
-          lines-changed-only: true
-          tidy-review: true
-
-      - name: Fail on lint errors
-        if: steps.linter.outputs.checks-failed > 0
-        run: exit 1
+          pr-review: true
 ```
 
-- `lines-changed-only: true` keeps the findings to lines the pull request added or modified, which
-  also keeps the suggestions inside the diff, where GitHub can show them.
-- Turn on `tidy-review` or `format-review`, not both: they would post similar suggestions twice.
+- The action reads your `.clang-format` and `.clang-tidy` and checks only the lines the pull
+  request added or modified, which also keeps the suggestions inside the diff, where GitHub can
+  show them.
+- `pr-review` posts the clang-tidy and clang-format suggestions in one review.
 - Reviews are not posted on draft pull requests. An agent that opens its pull request as a draft
   gets annotations only until the pull request is marked ready; `ready_for_review` in `types`
   runs the check again at that point.
 - GitHub may hold workflow runs on pull requests opened by Copilot until someone with write access
   approves them.
-- The last step fails the job, so you can make the check required in branch protection.
+- The step fails when a check fails, so you can make the check required in branch protection.
 
 The action's [inputs and outputs](https://cpp-linter.github.io/cpp-linter-action/inputs-outputs/)
 and [pull request review caveats](https://cpp-linter.github.io/cpp-linter-action/pr-review-caveats/)
