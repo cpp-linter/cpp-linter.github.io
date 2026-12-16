@@ -13,33 +13,35 @@ and they all run the same major release.
 ## What does cpp-linter-action do?
 
 cpp-linter-action runs `clang-format` and `clang-tidy` in one step. Annotations in the diff view
-are on by default (`file-annotations`); GitHub shows up to 10 warnings per step. Three more
-reports each take one input: pull request reviews with suggested fixes (`format-review`,
-`tidy-review`), one comment that is edited on each push while there are findings
-(`thread-comments: update`), and the job step summary (`step-summary`).
+are on by default (`file-annotations`); GitHub shows up to 10 warnings per step. On pull requests
+it also posts one comment that is edited on each push (`thread-comments`) and writes the job step
+summary (`step-summary`). `pr-review: true` adds a pull request review with the clang-format and
+clang-tidy fixes as suggestions, and `sarif-file` writes the clang-tidy findings for GitHub code
+scanning. The step fails when a check fails, unless you set `strict: false`.
 
 Reviews and the comment need `GITHUB_TOKEN` with `pull-requests: write`. Pull requests from forks
 get a read-only token: annotations still work, reviews and the comment are not posted. The
 [PR comments from forks](https://cpp-linter.github.io/cpp-linter-action/examples/) recipe posts the comment from a
-second workflow. Since v2.23.0, `auto-fix: true` with `contents: write` commits the clang-format
+second workflow. `auto-fix: true` with `contents: write` commits the clang-format and clang-tidy
 fixes to the branch of a pull request from the same repository.
 
-Only the files changed in the pull request are checked unless you set `files-changed-only: false`,
-and `lines-changed-only: true` drops clang-tidy findings outside the changed lines. That is how a
-strict `.clang-tidy` becomes usable on a code base that has never run it.
+Only the lines a pull request changes are checked (`lines-changed-only`), so clang-tidy findings
+outside them are dropped. That is how a strict `.clang-tidy` becomes usable on a code base that has
+never run it. Set `lines-changed-only: false` and `files-changed-only: false` to check every file.
 
-The `version` input picks the clang tools: an LLVM major version from 12 to 23 (the default is
-`21`), a path to tools you installed yourself, or an empty string for whatever the runner already
-has. The [input reference](https://cpp-linter.github.io/cpp-linter-action/inputs-outputs/#version)
-has the details. The action installs the tools itself, with apt on Linux, Homebrew on macOS and the
-[clang-tools](https://github.com/cpp-linter/clang-tools-pip) static binaries on Windows, so there
-is no Docker image to build before the first result.
+The `version` input picks the clang tools: an LLVM major version from 12 to 23, a version
+requirement such as `>=17, <20`, `latest` (the default), a path to tools you installed yourself,
+or an empty string for whatever the runner already has. The
+[input reference](https://cpp-linter.github.io/cpp-linter-action/inputs-outputs/#version) has the
+details. The action installs the tools itself, from the runner's package manager, PyPI or the
+[static binaries](https://cpp-linter.github.io/clang-tools-static-binaries/), so there is no Docker
+image to build before the first result.
 
 The same tools run outside the action too. The pre-commit hooks in
 [cpp-linter-hooks](https://github.com/cpp-linter/cpp-linter-hooks) take the same version number
 (the clang-tidy hook covers LLVM 13 to 23). The [cpp-linter](https://pypi.org/project/cpp-linter/)
-CLI runs from a script or another CI system; it expects the clang tools to be installed already
-and exits 0 even when checks fail. On a laptop, `clang-tools` installs the binaries.
+CLI runs from a script or another CI system, installs the clang tools it needs, and posts to
+GitHub, GitLab, Gitea and Forgejo. On a laptop, `clang-tools` installs the binaries.
 
 ## Which clang-format or clang-tidy action should I use?
 
@@ -60,7 +62,7 @@ header links to verify a cell. ✓ yes · ✗ no · — not applicable.
 | Job step summary | ✓ | on failure | ✗ | timings only | ✗ | ✗ | — |
 | Reviews or comments on fork PRs | comment via [`workflow_run`](https://cpp-linter.github.io/cpp-linter-action/examples/), no review | — | — | ✓ split workflow | ✓ `workflow_run` | ✓ `pull_request_target` | — |
 | Only changed files / lines | ✓ both | ✗ | ✗ | ✓ diff | changed lines only | ✓ lines | staged files |
-| Choose the LLVM version | [12–23, a path, or the runner's](https://cpp-linter.github.io/cpp-linter-action/inputs-outputs/#version) | 3–23, 24 snapshot | 5–20 | 14, 17–21 | — | ✗ | via `rev` |
+| Choose the LLVM version | [12–23, a range, a path, or the runner's](https://cpp-linter.github.io/cpp-linter-action/inputs-outputs/#version) | 3–23, 24 snapshot | 5–20 | 14, 17–21 | — | ✗ | via `rev` |
 | Installs the tools itself | ✓ | Docker run | Docker | Docker (2–3 min build) | ✗ | Docker | ✓ wheel |
 | Runners | Linux, macOS, Windows | Linux (Docker) | Linux (Docker) | Linux (Docker) | Linux | Linux (Docker) | — |
 | Compilation database input | ✓ `database` | — | — | ✓ `build_dir` | — | ✓ | — |
@@ -82,8 +84,8 @@ through it.
 ## When is another tool the better fit?
 
 If all you want is a red check when formatting is off, jidicula/clang-format-action is a single
-step with no required inputs. cpp-linter-action does the same with `tidy-checks: '-*'` plus a step
-that fails on `checks-failed` (see below), but it is not smaller. If you already run clang-tidy in
+step with no required inputs. cpp-linter-action does the same with `tidy-checks: '-*'` (see
+below), but it also comments on the pull request. If you already run clang-tidy in
 your own build job and only want its YAML turned into review comments,
 platisd/clang-tidy-pr-comments does exactly that step, and nothing else.
 
@@ -106,24 +108,20 @@ clang-tidy support, and MegaLinter's C/C++ linters are clang-format, cpplint and
 ```
 
 ```yaml title="After"
-- uses: cpp-linter/cpp-linter-action@v2
-  id: linter
+- uses: cpp-linter/cpp-linter-action@v3
   env:
     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   with:
     version: '21'
-    style: file            # .clang-format
     tidy-checks: '-*'      # keep it format-only for now
     ignore: '|!src'        # check only src/, like check-path
-- if: steps.linter.outputs.checks-failed > 0
-  run: exit 1
 ```
 
-`check-path` scanned all of `src` on every run; cpp-linter checks only the files the pull request
-changes, and `files-changed-only: false` checks every file the `ignore` filter lets through. When
-you are ready for clang-tidy, change the line to `tidy-checks: ''` so only your `.clang-tidy`
-applies (removing the line adds the action's default checks). `format-review: true` turns findings
-into review suggestions and needs `pull-requests: write`.
+`check-path` scanned all of `src` on every run; cpp-linter checks only the lines the pull request
+changes. Set `lines-changed-only: false` and `files-changed-only: false` to check every file the
+`ignore` filter lets through. When you are ready for clang-tidy, remove the `tidy-checks` line so
+your `.clang-tidy` applies. `pr-review: true` turns findings into review suggestions and needs
+`pull-requests: write`.
 
 ### From ZedThree/clang-tidy-review
 
@@ -136,17 +134,15 @@ into review suggestions and needs `pull-requests: write`.
 ```
 
 ```yaml title="After"
-- uses: cpp-linter/cpp-linter-action@v2
+- uses: cpp-linter/cpp-linter-action@v3
   env:
     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   with:
     version: '21'
     database: build        # directory holding compile_commands.json
-    tidy-checks: ''        # .clang-tidy
-    style: file            # .clang-format, or '' to skip clang-format
-    tidy-review: true
+    style: ''              # skip clang-format, or leave out to use .clang-format
+    pr-review: true
     passive-reviews: true  # comment, don't request changes
-    lines-changed-only: true
 ```
 
 The review comes from the same step, without waiting for a Docker image to build, and a new one

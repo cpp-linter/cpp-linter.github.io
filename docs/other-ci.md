@@ -13,8 +13,8 @@ What you get outside GitHub:
 
 - The findings in the job log, and a Markdown report in `cpp-linter.md` that the job keeps.
 - A failed job when there are findings.
-- No comments or reviews on the merge request or pull request. cpp-linter posts those on GitHub
-  only.
+- No comments or reviews on the merge request or pull request. cpp-linter 1 posts those on GitHub
+  only; version 2 also posts them on GitLab, Gitea and Forgejo.
 
 ## The script
 
@@ -55,8 +55,9 @@ grep -q ':0 checks-failed$' cpp-linter.log
   `--lines-changed-only=true` to report only on the changed lines.
 - clang-tidy needs a `compile_commands.json` to find your include paths and flags. Build it
   before the script runs and add `--database=build` (the directory that holds it).
-- `'cpp-linter<2'` keeps the Python package. Version 2, a rewrite in Rust, is in release
-  candidates and changes some options.
+- `'cpp-linter<2'` keeps version 1, the Python package this script was tested with. Version 2
+  (`pip install cpp-linter`) installs the clang tools itself and can comment on GitLab merge
+  requests; see [Supported git servers](https://cpp-linter.github.io/cpp-linter-rs/git-servers/).
 
 Run it on your machine first, from a branch of your repository:
 

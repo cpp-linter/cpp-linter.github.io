@@ -24,11 +24,10 @@ Set the same LLVM version in each tool, and laptops and CI run the same major re
 | --- | --- | --- |
 | On the pull request (GitHub Actions) | cpp-linter-action | <https://cpp-linter.github.io/cpp-linter-action/> |
 | Before each commit (pre-commit) | cpp-linter-hooks | <https://github.com/cpp-linter/cpp-linter-hooks> |
-| Locally or in other CI | cpp-linter, the Python command behind the action | <https://cpp-linter.github.io/cpp-linter/> |
+| Locally or in other CI | cpp-linter, the command behind the action | <https://cpp-linter.github.io/cpp-linter-rs/> |
 | Just the clang tools, by LLVM version | clang-tools (pip), npm, asdf, Docker, Homebrew | <https://cpp-linter.github.io/clang-tools-pip/> |
 | Static clang-format and clang-tidy binaries | clang-tools-static-binaries | <https://cpp-linter.github.io/clang-tools-static-binaries/> |
 | LLVM tools and ccache as Python wheels, plus npm, Homebrew, asdf and Docker | clang-include-cleaner, clang-apply-replacements, llvm-cov, ccache-bin and more | <https://cpp-linter.github.io/packages/> |
-| Version 2, a rewrite in Rust (release candidates) | cpp-linter-rs | <https://cpp-linter.github.io/cpp-linter-rs/> |
 
 The action and clang-tools cover LLVM 12 to 23. The clang-tidy pre-commit hook covers LLVM 13 to 23.
 
@@ -48,14 +47,15 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@v7
-      - uses: cpp-linter/cpp-linter-action@v2
+      - uses: cpp-linter/cpp-linter-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          style: file
-          tidy-checks: ''
-          format-review: true
+          pr-review: true
 ```
+
+It reads your `.clang-format` and `.clang-tidy`, checks only the lines the pull request changes, and
+fails the step when a check fails.
 
 On pull requests from forks the token is read-only, so findings show up as annotations only.
 
