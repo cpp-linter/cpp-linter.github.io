@@ -129,8 +129,8 @@ DisableFormat: true
 SortIncludes: Never
 ```
 
-clang-format also handles CUDA, Protobuf and a few other languages. The hook skips them unless you
-widen its file types:
+clang-format also handles Protobuf and a few other languages. The hook formats C, C++ and CUDA
+files and skips the others unless you widen its file types:
 
 ```yaml title=".pre-commit-config.yaml"
       - id: clang-format
@@ -237,7 +237,7 @@ jobs:
 If you would rather have the fix offered in the pull request, use
 [cpp-linter-action](https://cpp-linter.github.io/cpp-linter-action/) with the same `version`. It
 checks only the files the pull request changes, and it can post the formatting differences as
-review suggestions (`format-review: true`) or commit the fixes to the pull request branch
+review suggestions (`pr-review: true`) or commit the fixes to the pull request branch
 (`auto-fix: true`, which needs `contents: write` and works for pull requests from the same
 repository). [Moving to cpp-linter](2026-09-12-moving-to-cpp-linter.md) has a complete workflow.
 

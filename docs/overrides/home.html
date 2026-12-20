@@ -316,8 +316,8 @@
             <div class="cl-outcome__art" aria-hidden="true">
               <div class="cl-mini cl-summary">
                 <p class="cl-summary__head"><span class="cl-avatar">{% include ".icons/octicons/workflow-16.svg" %}</span><strong>github-actions</strong><span class="cl-comment__bot">bot</span><span class="cl-muted">commented · edited</span></p>
-                <p class="cl-summary__report"><strong>Cpp-Linter Report</strong> Some files did not pass the configured checks!</p>
-                <p class="cl-summary__tags"><span class="cl-tag cl-tag--warn">clang-tidy (v21.1.8) reports: 2 concern(s)</span></p>
+                <p class="cl-summary__report"><img class="cl-mark" src="{{ 'm/hw.png' | url }}" alt="" width="18" height="18"><strong>cpp-linter found 3 issues in 2 files</strong></p>
+                <p class="cl-summary__tags"><span class="cl-tag cl-tag--warn">clang-tidy 21.1.8 · 2 warnings, 1 fixable</span></p>
               </div>
             </div>
             <div class="cl-outcome__title">
@@ -330,8 +330,8 @@
             <div class="cl-outcome__art" aria-hidden="true">
               <div class="cl-mini cl-summary">
                 <p class="cl-summary__head"><strong>cpp-linter summary</strong></p>
-                <p class="cl-summary__report"><strong>Cpp-Linter Report</strong> Some files did not pass the configured checks!</p>
-                <p class="cl-summary__tags"><span class="cl-tag cl-tag--warn">clang-format (v21.1.8) reports: 1 file(s) not formatted</span></p>
+                <p class="cl-summary__report"><img class="cl-mark" src="{{ 'm/hw.png' | url }}" alt="" width="18" height="18"><strong>cpp-linter found 3 issues in 2 files</strong></p>
+                <p class="cl-summary__tags"><span class="cl-tag cl-tag--warn">clang-format 21.1.8 · 1 file needs formatting</span></p>
               </div>
             </div>
             <div class="cl-outcome__title">
@@ -342,7 +342,7 @@
           </article>
           <article class="cl-outcome">
             <div class="cl-outcome__art" aria-hidden="true">
-              <p class="cl-annotation"><span><strong>clang-tidy diagnostics</strong> · use nullptr [modernize-use-nullptr]</span></p>
+              <p class="cl-annotation"><img class="cl-mark" src="{{ 'm/w.png' | url }}" alt="" width="16" height="16"><span><strong>Warning</strong>: modernize-use-nullptr · use nullptr</span></p>
               <div class="cl-mini cl-diff cl-diff--roomy">
                 <div class="cl-diff__line cl-diff__line--del"><span class="cl-diff__mark">−</span><span class="cl-diff__code">int *p = 0;</span></div>
                 <div class="cl-diff__line cl-diff__line--fix"><span class="cl-diff__mark">+</span><span class="cl-diff__code">int *p = nullptr;</span></div>
@@ -357,7 +357,7 @@
           </article>
           <article class="cl-outcome">
             <div class="cl-outcome__art" aria-hidden="true">
-              <p class="cl-annotation"><span><strong>clang-format suggestion</strong></span></p>
+              <p class="cl-annotation"><span><strong>clang-format</strong> suggests this formatting.</span></p>
               <div class="cl-mini cl-diff cl-diff--roomy">
                 <div class="cl-diff__line cl-diff__line--del"><span class="cl-diff__mark">−</span><span class="cl-diff__code">int* p=nullptr;</span></div>
                 <div class="cl-diff__line cl-diff__line--fix"><span class="cl-diff__mark">+</span><span class="cl-diff__code">int *p = nullptr;</span></div>

@@ -23,12 +23,13 @@ The examples use LLVM 21. Use the version your project already pins, the same on
 
 ## Install the tools
 
-[cpp-linter](https://cpp-linter.github.io/cpp-linter/) does not install `clang-format` or
-`clang-tidy`. [clang-tools](https://cpp-linter.github.io/clang-tools-pip/) installs them as static
-binaries:
+[cpp-linter](https://cpp-linter.github.io/cpp-linter-rs/) installs the clang-format and
+clang-tidy version you ask for the first time it runs. The Claude Code hook below calls the tools
+directly, so it also needs them on your `PATH`; [clang-tools](https://cpp-linter.github.io/clang-tools-pip/)
+installs them as static binaries:
 
 ```bash
-pipx install 'cpp-linter<2'
+pipx install cpp-linter
 pipx install clang-tools
 clang-tools install clang-format clang-tidy --version 21
 ```
@@ -36,10 +37,6 @@ clang-tools install clang-format clang-tidy --version 21
 This puts `clang-format-21` and `clang-tidy-21` in `~/.local/bin` on Linux, with unversioned
 `clang-format` and `clang-tidy` links next to them. `pip install` into a virtual environment works
 as well.
-
-`'cpp-linter<2'` keeps version 1, the Python package this page describes. Version 2
-(`pip install cpp-linter`) installs the clang tools itself and exits 1 on findings with
-`--strict`; see its [docs](https://cpp-linter.github.io/cpp-linter-rs/).
 
 clang-tidy needs the compiler flags of each file, from a `compile_commands.json`. With CMake:
 
@@ -58,24 +55,24 @@ own changes:
 ```bash
 git add -A
 GITHUB_ACTIONS=false cpp-linter --version=21 --style=file --tidy-checks='' \
-  --database=build --lines-changed-only=true --diff-base=origin/main
+  --database=build --diff-base=origin/main --strict
 ```
 
 - `--style=file` and `--tidy-checks=''` use your `.clang-format` and `.clang-tidy` and nothing else.
-- `--lines-changed-only=true` reports findings only on added or modified lines, and checks only
-  the files the diff touches.
+- Findings are reported only on added or modified lines, and only the files the diff touches are
+  checked.
 - `--diff-base=origin/main` is the branch the work started from. Replace it with your default
   branch.
-- Stage the changes first. When any changes are staged, or there are untracked files, cpp-linter
-  diffs the staged changes against the base and leaves out unstaged ones.
+- Stage the changes first. When any changes are staged, cpp-linter diffs the staged changes
+  against the base and leaves out unstaged and untracked files.
 - `GITHUB_ACTIONS=false` makes cpp-linter read `git diff` even on a GitHub Actions runner, where
   it would otherwise ask the GitHub API for the changes of a pull request event. Outside Actions it
   changes nothing.
-- cpp-linter exits 0 even when checks fail. The log ends with the counts, for example
-  `INFO:CPP Linter:3 checks-failed`, and each finding before it has a file, a line and, for
-  clang-tidy, the check name.
-- `--fix` applies the clang-format fixes to the changed lines in place. clang-tidy fixes are not
-  applied. Stage the fixed files before the next run.
+- `--strict` makes cpp-linter exit with 1 when a check fails. Each finding is one line with a
+  file, a line and, for clang-tidy, the check name; the counts follow, for example
+  `checks-failed: 3`.
+- `--fix` writes the clang-format and clang-tidy fixes for the changed lines into the files.
+  Stage the fixed files before the next run.
 
 ## Claude Code
 
@@ -196,7 +193,7 @@ jobs:
 
       - name: Install cpp-linter and the clang tools
         run: |
-          pipx install 'cpp-linter<2'
+          pipx install cpp-linter
           pipx install clang-tools
           clang-tools install clang-format clang-tidy --version 21
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
@@ -231,12 +228,12 @@ Before you finish a task that changes C or C++ code:
 
        git add -A
        GITHUB_ACTIONS=false cpp-linter --version=21 --style=file --tidy-checks='' \
-         --database=build --lines-changed-only=true --diff-base=origin/main
+         --database=build --diff-base=origin/main --strict
 
    If `origin/main` is missing, run `git fetch origin main` first.
-3. Fix every finding it reports. `--fix` applies the clang-format fixes; fix clang-tidy findings
-   by hand. Do not add `NOLINT` comments unless the task asks for them.
-4. Repeat step 2. You are done when the log ends with `0 checks-failed`.
+3. Fix every finding it reports. `--fix` applies the fixes clang-format and clang-tidy offer;
+   fix the rest by hand. Do not add `NOLINT` comments unless the task asks for them.
+4. Repeat step 2. You are done when it exits with 0.
 ```
 
 Adjust the CMake command, the LLVM version and the base branch to your project.
@@ -249,7 +246,7 @@ checks on the staged files at each commit, on the agent's machine and on yours:
 ```yaml title=".pre-commit-config.yaml"
 repos:
   - repo: https://github.com/cpp-linter/cpp-linter-hooks
-    rev: v1.10.0
+    rev: v1.11.0
     hooks:
       - id: clang-format
         args: [--style=file, --version=21]

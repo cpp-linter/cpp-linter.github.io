@@ -1,6 +1,7 @@
 ---
 date:
   created: 2026-11-09
+  updated: 2026-12-20
 categories:
   - Guides
 tags:
@@ -105,16 +106,12 @@ reachable.
 major you ask for itself, so the runner image doesn't matter:
 
 ```yaml
-- uses: cpp-linter/cpp-linter-action@v2
-  id: linter
+- uses: cpp-linter/cpp-linter-action@v3
   env:
     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   with:
     version: '18'      # the clang-format major your style was tuned for
-    style: file        # use your .clang-format
     tidy-checks: '-*'  # format check only
-- if: steps.linter.outputs.checks-failed > 0
-  run: exit 1
 ```
 
 nnstreamer's own `cpp-linter.yml` workflow kept working through the switch for this reason: it

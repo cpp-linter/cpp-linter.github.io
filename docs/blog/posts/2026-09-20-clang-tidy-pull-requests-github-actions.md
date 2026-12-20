@@ -1,6 +1,7 @@
 ---
 date:
   created: 2026-09-29
+  updated: 2026-12-20
 slug: clang-tidy-github-actions-pull-requests
 description: >-
   Run clang-tidy on every pull request with GitHub Actions: generate compile_commands.json,
@@ -130,38 +131,31 @@ jobs:
       contents: read
       pull-requests: write
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Generate compile_commands.json
         run: cmake -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 
-      - uses: cpp-linter/cpp-linter-action@v2
-        id: linter
+      - uses: cpp-linter/cpp-linter-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           version: '21'
           style: ''
-          tidy-checks: ''
           database: build
-          lines-changed-only: true
-          tidy-review: true
-          step-summary: true
-
-      - name: Fail if clang-tidy reported anything
-        if: steps.linter.outputs.clang-tidy-checks-failed > 0
-        run: exit 1
+          pr-review: true
 ```
 
 | Input | What it does here |
 | --- | --- |
 | `version: '21'` | Installs clang-tidy 21 on the runner. Pin it, and use the same major version locally; new LLVM releases add and move checks. |
-| `style: ''` | Turns clang-format off, so this job is clang-tidy only. Set it to `file` to check formatting against your `.clang-format` in the same step. |
-| `tidy-checks: ''` | Uses your `.clang-tidy` and nothing else. The default value is a broad list of check groups that is appended to the `Checks` in your file, so CI reports more than a local run with the same `.clang-tidy`. |
+| `style: ''` | Turns clang-format off, so this job is clang-tidy only. Leave it out to also check formatting against your `.clang-format` in the same step. |
 | `database: build` | The directory that contains `compile_commands.json`. |
-| `lines-changed-only: true` | Reports findings only on lines the pull request added or modified. |
-| `tidy-review: true` | Posts the findings as a pull request review. |
-| `step-summary: true` | Writes the same report to the workflow run's summary page. |
+| `pr-review: true` | Posts the findings as a pull request review. |
+
+The rest are defaults: `tidy-checks: ''` uses your `.clang-tidy` and nothing else,
+`lines-changed-only: true` reports findings only on lines the pull request added or modified, and
+the step fails when clang-tidy reports something.
 
 ## Step 4: Report only what the pull request changed
 
@@ -170,9 +164,9 @@ jobs:
 
 | Value | Reported |
 | --- | --- |
-| `false` (default) | Every finding in the changed files. |
+| `true` (default) | Findings on added or modified lines only. |
 | `diff` | Findings on any line shown in the diff, including unchanged context lines. |
-| `true` | Findings on added or modified lines only. |
+| `false` | Every finding in the changed files. |
 
 With `true`, someone who changes ten lines in a 3,000-line legacy file sees findings for those ten
 lines. The existing findings stay where they are until somebody touches that code, so the code
@@ -187,14 +181,14 @@ changed, not on how many lines.
 | Feedback | Input | Default | Token permission |
 | --- | --- | --- | --- |
 | Annotations in the "Files changed" tab | `file-annotations` | `true` | none |
-| Report on the workflow run summary page | `step-summary` | `false` | none |
-| One comment in the conversation, updated on each push | `thread-comments: update` | `false` | `pull-requests: write` |
-| Review comments on the changed lines | `tidy-review` | `false` | `pull-requests: write` |
+| Report on the workflow run summary page | `step-summary` | `true` | none |
+| One comment in the conversation, updated on each push | `thread-comments` | `update` on pull requests | `pull-requests: write` |
+| Review comments on the changed lines | `pr-review` | `false` | `pull-requests: write` |
 
 A review puts each finding next to the line it is about, with the check name. When clang-tidy has
 a fix for the finding, the comment contains a suggestion that can be committed from the browser.
 
-![clang-tidy findings posted as a pull request review](https://raw.githubusercontent.com/cpp-linter/cpp-linter-action/main/docs/images/tidy-review.png)
+![clang-tidy findings posted as a pull request review](https://raw.githubusercontent.com/cpp-linter/cpp-linter-action/main/docs/images/pr-review-light.png)
 
 Things to know about reviews:
 
@@ -209,13 +203,11 @@ Things to know about reviews:
 
 ## Step 6: Decide when the check fails
 
-The action reports; it does not fail the job by itself. The last step in the workflow does that,
-using the `clang-tidy-checks-failed` output (there is also `clang-format-checks-failed`, and
-`checks-failed` for both).
-
-A workable rollout is to leave that step out for the first couple of weeks, so contributors get
-used to the comments while nothing blocks a merge, and then add it and make the job a required
-status check.
+The step fails when clang-tidy reports something. A workable rollout is to set `strict: false` for
+the first couple of weeks, so contributors get used to the comments while nothing blocks a merge,
+and then remove it and make the job a required status check. With `strict: false`, the
+`clang-tidy-checks-failed` output (there is also `clang-format-checks-failed`, and
+`checks-failed` for both) tells a later step what was found.
 
 ## Pull requests from forks
 
@@ -233,11 +225,11 @@ arbitrary code execution for anyone who opens a pull request.
 | Symptom | Cause and fix |
 | --- | --- |
 | `'foo.h' file not found [clang-diagnostic-error]` | No database, wrong `database` directory, a dependency that is not installed on the runner, or a generated header that has not been built. See step 2. |
-| CI reports far more than a local run | `tidy-checks` was left at its default and added check groups to yours; set it to `''`. Otherwise the clang-tidy versions differ; pin `version`. |
+| CI reports far more than a local run | `tidy-checks` adds check groups to yours; leave it empty, the default. Otherwise the clang-tidy versions differ; pin `version`. |
 | Nothing is reported for headers | `HeaderFilterRegex` does not match your header paths. |
 | Findings from vendored code | Narrow `HeaderFilterRegex`, and exclude the sources with `ignore: 'third_party|build'`. |
 | No review shows up | The pull request is a draft, comes from a fork, or the job lacks `pull-requests: write`. |
-| The job is slow | Keep `files-changed-only` on. The analysis already uses every core (`jobs: 0`). Check the step timings in the run; if installing dependencies or configuring takes longer than the analysis, cache those. |
+| The job is slow | Keep `files-changed-only` on. The files are already analyzed in parallel. Check the step timings in the run; if installing dependencies or configuring takes longer than the analysis, cache those. |
 
 ## Run the same checks before the commit
 

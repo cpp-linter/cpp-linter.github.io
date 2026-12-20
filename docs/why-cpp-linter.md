@@ -161,7 +161,7 @@ comment instead. If you need review suggestions on fork pull requests, stay with
 
 ```yaml title="After"
 - repo: https://github.com/cpp-linter/cpp-linter-hooks
-  rev: v1.10.0
+  rev: v1.11.0
   hooks:
     - id: clang-format
       args: [--style=file, --version=21]
@@ -171,8 +171,8 @@ comment instead. If you need review suggestions on fork pull requests, stay with
 
 `--version=21` installs the newest 21.x wheel on PyPI whatever the hooks `rev` is; write
 `--version=21.1.0` to keep exactly what the mirror pinned. The `clang-tidy` hook is optional; it
-auto-detects `compile_commands.json` in common build directories. The clang-format hook only runs
-on C and C++ files, so keep the mirror if you also format CUDA, Objective-C, proto, Java or JSON.
+auto-detects `compile_commands.json` in common build directories. The clang-format hook runs on
+C, C++ and CUDA files, so keep the mirror if you also format Objective-C, proto, Java or JSON.
 
 ## Next steps
 
