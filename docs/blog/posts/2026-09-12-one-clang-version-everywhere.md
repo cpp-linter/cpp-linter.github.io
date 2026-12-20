@@ -1,6 +1,7 @@
 ---
 date:
   created: 2026-09-12
+  updated: 2026-12-20
 categories:
   - Guides
 tags:
@@ -40,7 +41,7 @@ Write it down somewhere visible, for example in `CONTRIBUTING.md`:
 Formatting and static analysis use LLVM 21 (clang-format 21, clang-tidy 21).
 ```
 
-Everything below pins `21`. Pick a major every tool has: the clang-tidy hook covers LLVM 13 to 22,
+Everything below pins `21`. Pick a major every tool has: the clang-tidy hook covers LLVM 13 to 23,
 the action and clang-tools 12 to 23.
 
 ## Pre-commit: cpp-linter-hooks
@@ -92,26 +93,18 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@v7
-      - uses: cpp-linter/cpp-linter-action@v2
-        id: linter
+      - uses: cpp-linter/cpp-linter-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           version: '21'
-          style: file
-          tidy-checks: ''
-          thread-comments: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && 'update' }}
-      - name: Fail on lint errors
-        if: steps.linter.outputs.checks-failed > 0
-        run: exit 1
 ```
 
-`style: file` and an empty `tidy-checks` tell the action to use `.clang-format` and
-`.clang-tidy` from the repository, the same files pre-commit used a minute earlier on the
-developer's machine. The result is file annotations in the diff view, plus a thread comment on the
-pull request that is edited on each push while there are findings and removed once they are fixed.
-Pull requests from forks get a read-only token, and posting the comment would fail the step, so
-the condition leaves the comment off for them.
+By default the action uses `.clang-format` and `.clang-tidy` from the repository, the same files
+pre-commit used a minute earlier on the developer's machine. The result is file annotations in the
+diff view, plus a thread comment on the pull request that is edited on each push while there are
+findings and removed once they are fixed. The step fails when a check fails. Pull requests from
+forks get a read-only token, so they get the annotations but no comment.
 
 ## Local one-off runs: clang-tools
 

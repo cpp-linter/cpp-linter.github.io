@@ -1,6 +1,7 @@
 ---
 date:
   created: 2026-09-12
+  updated: 2026-12-20
 categories:
   - Guides
 tags:
@@ -74,21 +75,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: cmake -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
-      - uses: cpp-linter/cpp-linter-action@v2
-        id: linter
+      - uses: cpp-linter/cpp-linter-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           version: '21'
-          style: file
-          tidy-checks: ''
           database: build
-          lines-changed-only: true
-          tidy-review: true
-          thread-comments: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && 'update' }}
-      - name: Fail on lint errors
-        if: steps.linter.outputs.checks-failed > 0
-        run: exit 1
+          pr-review: true
 ```
 
 What each input replaces:
@@ -97,21 +90,20 @@ What each input replaces:
 | --- | --- | --- |
 | `clang-format-version: '17'` and `clang_tidy_version: '21'` | `version: '21'` | One LLVM major for both tools. Reformat the tree once when you unify. |
 | `check-path: 'src'` | default `files-changed-only: true` | Only files touched by the pull request are checked. Use `ignore` to exclude directories. |
-| `config_file: .clang-tidy` | `tidy-checks: ''` | Empty means "use `.clang-tidy`". `style: file` does the same for `.clang-format`. |
+| `config_file: .clang-tidy` | default `tidy-checks: ''` | Empty means "use `.clang-tidy`". The default `style: file` does the same for `.clang-format`. |
 | `build_dir: build` | `database: build` | Directory that holds `compile_commands.json`. |
-| the clang-tidy-review Docker build | `tidy-review: true` | The review comes from the action's own step, with no image to build. |
+| the clang-tidy-review Docker build | `pr-review: true` | The review comes from the action's own step, with no image to build. |
 | the failing format job | annotations, or `auto-fix: true` | See below. |
 
-The `checks-failed` output plus the final `exit 1` step keeps the red check for anything not fixed.
+The step fails when a check fails, so anything not fixed keeps the check red.
 
-`format-review` and `tidy-review` would post suggestions on the same lines, so the action's docs
-recommend enabling only one of them. Here the review is for clang-tidy, and formatting is handled
-one of two ways:
+`pr-review` posts the clang-tidy and clang-format suggestions in one review. Formatting can also be
+handled one of two other ways:
 
 - Leave it to the pre-commit hook below. The action still annotates each badly formatted file and
   fails the check.
-- Set `auto-fix: true` and give the job `contents: write`. The action commits clang-format's fixes
-  to the pull request branch. Pull requests from forks are skipped, and a commit pushed with
+- Set `auto-fix: true` and give the job `contents: write`. The action commits the clang-format and
+  clang-tidy fixes to the pull request branch. Pull requests from forks are skipped, and a commit pushed with
   `GITHUB_TOKEN` does not start a new workflow run; the
   [permissions page](https://cpp-linter.github.io/cpp-linter-action/permissions/#auto-fix)
   explains how to push with a token that does.
@@ -119,12 +111,13 @@ one of two ways:
 ## Adopting a strict `.clang-tidy` on an old code base
 
 Teams usually keep clang-tidy out of pull requests because of the first run, which reports
-thousands of findings in files nobody is touching. Two inputs handle that:
+thousands of findings in files nobody is touching. Two inputs handle that, and both are on by
+default:
 
-- `files-changed-only: true` (the default) limits analysis to files in the pull request.
+- `files-changed-only: true` limits analysis to files in the pull request.
 - `lines-changed-only: true` limits reported clang-tidy findings to lines the pull request changed.
 
-With both set, contributors only see findings on the lines they changed. You clean up the rest of
+With both on, contributors only see findings on the lines they changed. You clean up the rest of
 the tree gradually: the `cpp-linter` CLI lists every finding in the tree, and `clang-tidy --fix`
 applies the fixable ones in one pass.
 
@@ -133,7 +126,8 @@ applies the fixable ones in one pass.
 - clang-tidy findings appear as review comments on the changed lines, with the check name and a
   suggestion where clang-tidy has a fix, and as annotations in the "Files changed" tab. Draft pull
   requests get no review.
-- Formatting problems show up as annotations, or are committed away by `auto-fix`.
+- Formatting problems show up as suggestions in the same review and as annotations, or are
+  committed away by `auto-fix`.
 - One thread comment summarizes the run. It is edited on each push while there are findings and
   deleted once everything passes.
 
@@ -159,8 +153,8 @@ fix. The action becomes the safety net for everyone else.
 ## Things to check after switching
 
 - The `pull-requests: write` permission is required for reviews and thread comments. Pull requests
-  from forks get a read-only `GITHUB_TOKEN`: annotations still appear, reviews are not posted, and
-  posting the thread comment would fail the step, which is why the workflow leaves it off for them.
+  from forks get a read-only `GITHUB_TOKEN`: annotations still appear, but the review and the
+  thread comment are not posted.
 - If your build needs generated headers, run the build before the action, or point `database` at
   a directory produced by an earlier step.
 - Compare the first run against the old jobs on one pull request before removing them.

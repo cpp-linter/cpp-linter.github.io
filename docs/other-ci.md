@@ -13,50 +13,46 @@ What you get outside GitHub:
 
 - The findings in the job log, and a Markdown report in `cpp-linter.md` that the job keeps.
 - A failed job when there are findings.
-- No comments or reviews on the merge request or pull request. cpp-linter posts those on GitHub
-  only.
+- On GitLab, a comment on the merge request (see [GitLab CI](#gitlab-ci)). cpp-linter also
+  comments on pull requests in Gitea and Forgejo Actions; see
+  [Supported git servers](https://cpp-linter.github.io/cpp-linter-rs/git-servers/).
 
 ## The script
 
-Save this as `ci/cpp-linter.sh`. It is the same for every CI system; only the job definition
-around it differs.
+Save this as `ci/cpp-linter.sh`. It is the same for Jenkins, Azure Pipelines and Bitbucket
+Pipelines; only the job definition around it differs.
 
 ```bash title="ci/cpp-linter.sh"
 #!/usr/bin/env bash
-# Checks the files this branch changes with clang-format and clang-tidy.
+# Checks the lines this branch changes with clang-format and clang-tidy.
 # Usage: ci/cpp-linter.sh <target branch>
 set -euo pipefail
 
 target="$1"
-llvm=21
 
 python3 -m venv .venv
 . .venv/bin/activate
-pip install --quiet 'cpp-linter<2' clang-tools
-clang-tools install clang-format clang-tidy --version "$llvm" --directory .venv/bin --no-progress-bar
+pip install --quiet cpp-linter
 
 git fetch --quiet origin "+refs/heads/$target:refs/remotes/origin/$target"
 base="$(git merge-base "origin/$target" HEAD)"
 
-cpp-linter --version="$llvm" --style=file --tidy-checks='' \
-  --files-changed-only=true --diff-base="$base" \
-  --summary-output-file=cpp-linter.md 2>&1 | tee cpp-linter.log
-
-# cpp-linter exits with 0 when it finds problems, so fail the job here.
-grep -q ':0 checks-failed$' cpp-linter.log
+cpp-linter --version=21 --style=file --tidy-checks='' \
+  --diff-base="$base" --summary-output-file=cpp-linter.md --strict
 ```
 
-- The script needs Python 3.11 or later, git and a full clone: `git merge-base` cannot find the
+- The script needs Python 3.10 or later, git and a full clone: `git merge-base` cannot find the
   point where your branch started in a shallow clone. Each job below turns shallow cloning off.
-- `clang-tools` downloads static clang-format and clang-tidy binaries into the virtual
-  environment, with clang's builtin headers. Nothing is installed outside `.venv`.
+- cpp-linter installs clang-format and clang-tidy 21 if they are missing: with the system package
+  manager when it can, otherwise from PyPI or the
+  [static binaries](https://cpp-linter.github.io/clang-tools-static-binaries/).
+  `--no-mod-sys` skips the package manager.
 - `--style=file` and `--tidy-checks=''` use your `.clang-format` and `.clang-tidy`.
-- `--files-changed-only=true` checks every line of the files the branch changes. Add
-  `--lines-changed-only=true` to report only on the changed lines.
+- Only the lines the branch adds or changes are reported. Add
+  `--lines-changed-only=false --files-changed-only=true` to check the whole of each changed file.
 - clang-tidy needs a `compile_commands.json` to find your include paths and flags. Build it
   before the script runs and add `--database=build` (the directory that holds it).
-- `'cpp-linter<2'` keeps the Python package. Version 2, a rewrite in Rust, is in release
-  candidates and changes some options.
+- `--strict` makes cpp-linter exit with 1 when a check fails, which fails the job.
 
 Run it on your machine first, from a branch of your repository:
 
@@ -66,19 +62,27 @@ bash ci/cpp-linter.sh main
 
 ## GitLab CI
 
+On GitLab, cpp-linter reads the merge request through GitLab's API, posts one comment on it and
+writes a Code Quality report that GitLab shows in the merge request. Store an access token as a
+masked CI/CD variable named `GITLAB_TOKEN`;
+[cpp-linter on GitLab](https://cpp-linter.github.io/cpp-linter-rs/git-servers/#gitlab) lists the
+scopes it needs and adds review suggestions.
+
 ```yaml title=".gitlab-ci.yml"
 cpp-linter:
   image: python:3.13
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-  variables:
-    GIT_DEPTH: 0
   script:
-    - bash ci/cpp-linter.sh "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+    - pip install --quiet cpp-linter
+    - >-
+      cpp-linter --version=21 --style=file --tidy-checks=''
+      --thread-comments=update --file-annotations=false
+      --code-quality-file=gl-code-quality.json --strict
   artifacts:
     when: always
-    paths:
-      - cpp-linter.md
+    reports:
+      codequality: gl-code-quality.json
 ```
 
 ## Jenkins
@@ -151,10 +155,11 @@ pipelines:
 
 ## What was tested
 
-The script was run as written, on Linux, with cpp-linter 1.16.0 and LLVM 21: it fails on a branch
-with findings and passes on a clean one. The four job definitions use each system's documented
-variables for the target branch, but were not run on those systems. If one does not work for
-you, [open an issue](https://github.com/cpp-linter/cpp-linter.github.io/issues).
+The script was run as written, on Linux, with cpp-linter 2.0.0 and LLVM 21: it fails on a branch
+with findings and passes on a clean one. The job definitions use each system's documented
+variables, and the GitLab job follows cpp-linter's GitLab guide, but they were not run on those
+systems. If one does not work for you,
+[open an issue](https://github.com/cpp-linter/cpp-linter.github.io/issues).
 
 ## Only clang-format, without Python
 

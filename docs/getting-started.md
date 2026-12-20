@@ -33,30 +33,27 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@v7
-      - uses: cpp-linter/cpp-linter-action@v2
-        id: linter
+      - uses: cpp-linter/cpp-linter-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           version: '21'
-          style: file
-          tidy-checks: ''
-          format-review: true
-      - name: Fail on lint errors
-        if: steps.linter.outputs.checks-failed > 0
-        run: exit 1
+          pr-review: true
 ```
 
-- `style: file` and `tidy-checks: ''` use your `.clang-format` and `.clang-tidy`. `version` takes
-  an LLVM major from 12 to 23; `21` is the default.
-- Annotations in the diff view are on by default. `format-review`, `tidy-review` and
-  `thread-comments` are opt-in and need `pull-requests: write`; turn on one of the two reviews, not
-  both. `auto-fix` commits the clang-format fixes to the branch and needs `contents: write`.
-- The action does not fail the job by itself; the last step does, using the `checks-failed`
-  output.
-- Pull requests from forks get a read-only token: annotations still appear, but reviews and
-  `thread-comments` are not posted. The [PR comments from forks](https://cpp-linter.github.io/cpp-linter-action/examples/) recipe
+- The action reads your `.clang-format` and `.clang-tidy` and checks only the lines the pull
+  request changes. `version` takes an LLVM major from 12 to 23; leave it out for the newest.
+- On pull requests it posts one comment and edits it on each push, writes a step summary and
+  annotates the diff. `pr-review` posts the fixes as review suggestions. The comment and the review
+  need `pull-requests: write`; `auto-fix` commits the fixes and needs `contents: write`.
+- The step fails when a check fails. Set `strict: false` to let it pass and read the
+  `checks-failed` output instead.
+- Pull requests from forks get a read-only token: annotations still appear, but the comment and
+  the review are not posted. The [PR comments from forks](https://cpp-linter.github.io/cpp-linter-action/examples/) recipe
   posts the comment from a second workflow. Draft pull requests get no review.
+
+Coming from `@v2`? [Migrating to v3](https://cpp-linter.github.io/cpp-linter-action/migration/)
+lists every default that changed.
 
 The [action docs](https://cpp-linter.github.io/cpp-linter-action/) list every input, output and
 permission. [Moving to cpp-linter](blog/posts/2026-09-12-moving-to-cpp-linter.md) shows a
@@ -70,7 +67,7 @@ pip-install the clang-format and clang-tidy version you pin:
 ```yaml title=".pre-commit-config.yaml"
 repos:
   - repo: https://github.com/cpp-linter/cpp-linter-hooks
-    rev: v1.10.0
+    rev: v1.11.0
     hooks:
       - id: clang-format
         args: [--style=file, --version=21]
@@ -86,25 +83,23 @@ walks through the whole setup.
 
 ## Locally or in other CI
 
-[cpp-linter](https://cpp-linter.github.io/cpp-linter/) is the Python command behind the action:
+[cpp-linter](https://cpp-linter.github.io/cpp-linter-rs/) is the command behind the action:
 
 ```bash
-pip install 'cpp-linter<2'
-cpp-linter --version=21 --style=file --tidy-checks=''
+pip install cpp-linter
+cpp-linter --version=21 --style=file --tidy-checks='' --strict
 ```
 
-- It does not install the clang tools. Install them first, for example with clang-tools below;
-  without them, `--version=21` falls back to whatever `clang-format` is on your PATH.
-- It exits 0 even when checks fail, so it reports findings but does not fail a build.
-- Locally and in other CI, `--files-changed-only` and `--lines-changed-only` read `git diff`;
-  `--diff-base` sets the commit to compare against. Only on GitHub Actions, which sets
-  `GITHUB_ACTIONS=true`, do they ask the GitHub API for the changed files.
-- [Other CI systems](other-ci.md) has a script and the job definitions for GitLab CI, Jenkins,
-  Azure Pipelines and Bitbucket Pipelines.
+- It installs clang-format and clang-tidy 21 if they are missing, from PyPI or from the
+  [static binaries](https://cpp-linter.github.io/clang-tools-static-binaries/).
+- `--strict` exits 1 when a check fails. Without it, cpp-linter exits 0 and logs the counts.
+- Locally it checks the lines `git diff` shows; `--diff-base` sets the commit to compare against.
+  On GitHub, GitLab, Gitea and Forgejo it reads the pull request and can comment on it.
+- It is also on npm (`@cpp-linter/cpp-linter`) and crates.io. [Other CI systems](other-ci.md)
+  has job definitions for GitLab CI, Jenkins, Azure Pipelines and Bitbucket Pipelines.
 
-cpp-linter v2, a rewrite in Rust ([cpp-linter-rs](https://github.com/cpp-linter/cpp-linter-rs)),
-is in release candidates. `'cpp-linter<2'` keeps the Python package this section describes, also
-after 2.0 is released.
+Version 1, the Python package, stays available with `pip install 'cpp-linter<2'` and gets bug
+fixes only.
 
 ## Just the clang tools
 
