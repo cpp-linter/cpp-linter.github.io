@@ -160,3 +160,63 @@
         transform: none;
     }
 }
+
+/* Share row at the end of blog posts (overrides/partials/share.html) */
+.md-typeset .cl-share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 2.4rem 0 0;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .cl-share__label {
+    margin-right: 0.3rem;
+    font-family: "JetBrains Mono", var(--md-code-font-family);
+    font-size: 0.65rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .cl-share__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    padding: 0;
+    border: 1px solid var(--cl-button-line);
+    border-radius: 999px;
+    background-color: var(--cl-button-bg);
+    color: var(--cl-button-fg);
+    cursor: pointer;
+    transition: border-color 125ms, background-color 125ms;
+}
+
+.md-typeset .cl-share__link:hover,
+.md-typeset .cl-share__link:focus-visible {
+    border-color: var(--cl-button-line-hover);
+    color: var(--cl-button-fg);
+}
+
+.md-typeset .cl-share__link svg {
+    width: 0.8rem;
+    height: 0.8rem;
+    fill: currentcolor;
+}
+
+.md-typeset .cl-share__copy.is-copied {
+    border-color: #ffc20a;
+}
+
+.md-typeset .cl-share__copied:not(:empty) {
+    position: absolute;
+    left: calc(100% + 0.5rem);
+    font-size: 0.65rem;
+    white-space: nowrap;
+    color: var(--md-default-fg-color--light);
+}
