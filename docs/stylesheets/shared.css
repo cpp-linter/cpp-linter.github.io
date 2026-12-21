@@ -118,22 +118,92 @@ th {
     background-color: var(--md-default-fg-color--lightest);
 }
 
-/* "important" admonitions */
-.md-typeset .admonition.important,
-.md-typeset details.important {
-    border-color: #00b8d4;
+/*
+ * Admonitions (note, tip, warning, ...): no tinted box, only a 2px rule on the
+ * left, and text at the size of the page (Material sets it smaller). The title
+ * and its icon stay in ink; the rule carries the kind: ink for notes, the logo's
+ * yellow for tips, green for success, orange for warnings, red for dangers.
+ * `html` in front wins over Material's per-kind colors whatever the load order.
+ */
+html .md-typeset .admonition,
+html .md-typeset details {
+    --cl-admonition: var(--md-default-fg-color);
+    margin: 1.5em 0;
+    padding: 0 0 0 1rem;
+    border: 0;
+    border-left: 2px solid;
+    /* Material colors each kind with a selector of higher specificity */
+    border-left-color: var(--cl-admonition) !important;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    font-size: inherit;
 }
 
-.md-typeset .important>.admonition-title::before,
-.md-typeset .important>summary::before {
-    background-color: #00b8d4;
+html .md-typeset .admonition > .admonition-title,
+html .md-typeset details > summary {
+    margin: 0;
+    padding: 0 1.4rem 0 1.5rem;
+    border: 0;
+    background: none;
+    font-weight: 700;
+}
+
+html .md-typeset .admonition > .admonition-title::before,
+html .md-typeset details > summary::before {
+    top: .2em;
+    left: 0;
+    width: 1em;
+    height: 1em;
+    background-color: var(--md-default-fg-color);
+}
+
+html .md-typeset details > summary::after {
+    top: .2em;
+    right: 0;
+}
+
+html .md-typeset .admonition > .admonition-title + *,
+html .md-typeset details > summary + * {
+    margin-top: .4em;
+}
+
+html .md-typeset .admonition > :last-child,
+html .md-typeset details[open] > :last-child {
+    margin-bottom: 0;
+}
+
+html .md-typeset :is(.admonition, details):is(.tip, .hint) {
+    --cl-admonition: #ffc20a;
+}
+
+html .md-typeset :is(.admonition, details):is(.success, .check, .done) {
+    --cl-admonition: #40b385;
+}
+
+html .md-typeset :is(.admonition, details):is(.warning, .caution, .attention) {
+    --cl-admonition: #e08a00;
+}
+
+html .md-typeset :is(.admonition, details):is(.danger, .error, .failure, .fail, .missing, .bug) {
+    --cl-admonition: #e5534b;
+}
+
+/* "important" admonitions: a kind Material does not have; the info icon */
+.md-typeset .important > .admonition-title::before,
+.md-typeset .important > summary::before {
     -webkit-mask-image: var(--md-admonition-icon--info);
     mask-image: var(--md-admonition-icon--info);
 }
 
-.md-typeset .important>.admonition-title,
-.md-typeset .important>summary {
-    background-color: #00b8d41a;
+/*
+ * The row of shields.io badges at the top of a README (release, CI, coverage,
+ * "part of cpp-linter") stays on GitHub; in the docs, the header already links
+ * the repository. A paragraph of three or more linked badges is that row; a
+ * single badge (such as the one under "Add a badge") still shows.
+ */
+.md-typeset p:has(> a:nth-of-type(3) > img[src^="https://img.shields.io/"]) {
+    display: none;
 }
 
 /* badges next to inputs and options */
