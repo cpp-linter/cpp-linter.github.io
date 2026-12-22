@@ -582,6 +582,8 @@ a.md-annotation__index {
  * Material's header on the others. home.css uses the tokens and buttons too.
  */
 :root {
+    /* Raise this together with stylesVersion in shared.js when the header changes. */
+    --cl-styles: 1;
     --cl-paper: #ffffff;
     --cl-surface: #ffffff;
     --cl-line: #e8e8eb;
