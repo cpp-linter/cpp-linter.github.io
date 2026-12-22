@@ -573,3 +573,420 @@ a.md-annotation__index {
         color: #b3b7bf;
     }
 }
+
+/*
+ * The header, the same on every cpp-linter docs site: brand, navigation, light
+ * and dark, search, GitHub and Sponsor. This site renders it from
+ * overrides/partials/cl-header.html; javascripts/shared.js puts it in place of
+ * Material's header on the others. home.css uses the tokens and buttons too.
+ */
+:root {
+    --cl-paper: #ffffff;
+    --cl-surface: #ffffff;
+    --cl-line: #e8e8eb;
+    --cl-line-strong: #d9dade;
+    --cl-line-hover: #a8abb2;
+    --cl-ink: #0d0f14;
+    --cl-ink-2: #454a54;
+    --cl-muted: #6b7079;
+    --cl-deep: #2a2e36;
+    --cl-yellow: #ffc20a;
+    --cl-shade: 13, 15, 20;
+    --cl-display: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
+    --cl-text: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+[data-md-color-scheme="slate"] {
+    --cl-paper: #0b0d11;
+    --cl-surface: #15181d;
+    --cl-line: #22262d;
+    --cl-line-strong: #2d323a;
+    --cl-line-hover: #4a505b;
+    --cl-ink: #eeeff1;
+    --cl-ink-2: #b3b7bf;
+    --cl-muted: #8b909a;
+    --cl-deep: #ffffff;
+    --cl-shade: 0, 0, 0;
+}
+
+.cl-ico {
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 1.05em;
+    height: 1.05em;
+}
+
+.cl-ico svg {
+    width: 100%;
+    height: 100%;
+    fill: currentcolor;
+}
+
+.cl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.cl-btn--line,
+.cl-btn--line:hover {
+    background: var(--cl-surface);
+    border: 1px solid var(--cl-line-strong);
+    color: var(--cl-ink);
+}
+
+.cl-btn--line:hover {
+    border-color: var(--cl-line-hover);
+}
+
+.cl-btn--ink,
+.cl-btn--ink:hover {
+    background: var(--cl-ink);
+    color: var(--cl-paper);
+}
+
+.cl-btn--ink:hover {
+    background: var(--cl-deep);
+}
+
+.cl-header {
+    background: var(--cl-paper);
+    color: var(--cl-ink);
+    border-bottom: 1px solid var(--cl-line);
+    box-shadow: none;
+    font-family: var(--cl-text);
+    -webkit-font-smoothing: antialiased;
+}
+
+.cl-header a {
+    text-decoration: none;
+}
+
+.cl-header a:focus-visible,
+.cl-menu > summary:focus-visible {
+    outline: 2px solid var(--cl-ink);
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
+.cl-header.md-header--shadow {
+    box-shadow: 0 10px 24px -22px rgba(var(--cl-shade), 0.6);
+}
+
+.cl-header__inner {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    max-width: 1248px;
+    height: 76px;
+    margin: 0 auto;
+    padding: 0 24px;
+    gap: 24px;
+}
+
+.cl-brand {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 12px;
+    color: var(--cl-ink);
+    font-family: var(--cl-display);
+    font-size: 23px;
+    font-weight: 760;
+    letter-spacing: -0.01em;
+}
+
+.cl-brand:hover {
+    color: var(--cl-ink);
+}
+
+.cl-brand img {
+    width: 38px;
+    height: 38px;
+}
+
+.cl-nav {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    gap: 32px;
+}
+
+.cl-nav a {
+    color: var(--cl-ink-2);
+    font-size: 16px;
+    font-weight: 560;
+    white-space: nowrap;
+}
+
+.cl-nav a:hover,
+.cl-nav a[aria-current] {
+    color: var(--cl-ink);
+}
+
+/* the section you are in: bold, with the yellow underline of links */
+.cl-nav a[aria-current] {
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--cl-yellow);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+
+.cl-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+}
+
+.cl-header .md-header__button {
+    margin: 0;
+    color: var(--cl-ink);
+}
+
+/* as large as the menu button of the home page */
+.cl-header .md-header__button[for="__drawer"] {
+    padding: 10px;
+}
+
+.cl-menu {
+    display: none;
+    position: relative;
+}
+
+.cl-menu > summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    color: var(--cl-ink);
+    cursor: pointer;
+    list-style: none;
+}
+
+.cl-menu > summary::-webkit-details-marker {
+    display: none;
+}
+
+.cl-menu > summary svg {
+    width: 24px;
+    height: 24px;
+    fill: currentcolor;
+}
+
+.cl-menu__panel {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    min-width: 240px;
+    padding: 8px;
+    background: var(--cl-surface);
+    border: 1px solid var(--cl-line);
+    border-radius: 14px;
+    box-shadow: 0 24px 50px -24px rgba(var(--cl-shade), 0.45);
+}
+
+.cl-menu__panel a {
+    padding: 12px 14px;
+    border-radius: 10px;
+    color: var(--cl-ink);
+    font-size: 16px;
+    font-weight: 560;
+}
+
+.cl-menu__panel a:hover {
+    background: var(--cl-paper);
+    color: var(--cl-ink);
+}
+
+/*
+ * Material's search box, restyled for the light header: a 44px icon button
+ * that opens into a search field over the navigation.
+ */
+@media screen and (min-width: 60em) {
+    .cl-header .md-search {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+    }
+
+    .cl-header .md-search__inner {
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: 3;
+        float: none;
+        width: 44px;
+        padding: 0;
+    }
+
+    [data-md-toggle="search"]:checked ~ .cl-header .md-search__inner {
+        width: 560px;
+    }
+
+    .cl-header .md-search__form,
+    .cl-header .md-search__form:hover {
+        box-sizing: border-box;
+        height: 44px;
+        background: var(--cl-surface);
+        border: 1px solid var(--cl-line-strong);
+        border-radius: 12px;
+    }
+
+    [data-md-toggle="search"]:checked ~ .cl-header .md-search__form {
+        border-radius: 12px 12px 0 0;
+    }
+
+    /*
+     * Closed, the form is a 44px button, but the input and the suggestion
+     * layer keep Material's padding and are 88px wide. Clip them so they do
+     * not cover the GitHub button next to it.
+     */
+    [data-md-toggle="search"]:not(:checked) ~ .cl-header .md-search__form {
+        overflow: hidden;
+    }
+
+    .cl-header .md-search__input {
+        color: var(--cl-ink);
+        font-family: var(--cl-text);
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+    .cl-header .md-search__input::placeholder {
+        color: transparent;
+    }
+
+    [data-md-toggle="search"]:checked ~ .cl-header .md-search__input {
+        cursor: text;
+    }
+
+    [data-md-toggle="search"]:checked ~ .cl-header .md-search__input::placeholder {
+        color: var(--cl-muted);
+    }
+
+    .cl-header .md-search__input + .md-search__icon,
+    [data-md-toggle="search"]:checked ~ .cl-header .md-search__input + .md-search__icon {
+        color: var(--cl-ink-2);
+    }
+
+    .cl-header .md-search__icon[for="__search"] {
+        top: 9px;
+        left: 9px;
+    }
+
+    .cl-header .md-search__output {
+        top: 43px;
+    }
+
+    /* Material makes the results as wide as its own search field */
+    .cl-header .md-search__scrollwrap {
+        width: 560px;
+    }
+}
+
+/* On docs pages the header is as wide as Material's grid and in line with its text. */
+@media screen and (min-width: 76.25em) {
+    .md-header .cl-header__inner {
+        max-width: 61rem;
+        padding: 0 0.6rem;
+    }
+}
+
+/* a page without Material (the static binaries download page) */
+.cl-header--plain .cl-header__inner {
+    max-width: 72rem;
+    padding: 0 1rem;
+}
+
+/* Material's own breakpoint: below it, the navigation is in the drawer */
+@media screen and (max-width: 76.234375em) {
+    .cl-nav {
+        display: none;
+    }
+
+    .cl-menu {
+        display: block;
+    }
+}
+
+@media screen and (max-width: 759px) {
+    .cl-header__wide {
+        display: none;
+    }
+
+    .cl-header__inner {
+        height: 64px;
+        padding: 0 12px 0 20px;
+        gap: 4px;
+    }
+
+    .cl-header__actions {
+        gap: 4px;
+    }
+
+    .cl-brand {
+        gap: 10px;
+        font-size: 20px;
+    }
+
+    .cl-brand img {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+/*
+ * Until shared.js has replaced it, Material's header keeps the height of the new
+ * one, so the page below does not move.
+ */
+.md-header:not(.cl-header) .md-header__inner {
+    height: 76px;
+}
+
+/* Material leaves room for its 48px header above a heading that a link jumps to,
+ * and puts "Back to top" right under it. This header is higher. */
+.md-typeset :target {
+    --md-scroll-margin: calc(76px + 1.2rem);
+}
+
+.md-top {
+    top: calc(76px + 0.8rem);
+}
+
+@media screen and (max-width: 759px) {
+    .md-header:not(.cl-header) .md-header__inner {
+        height: 64px;
+    }
+
+    .md-typeset :target {
+        --md-scroll-margin: calc(64px + 1.2rem);
+    }
+
+    .md-top {
+        top: calc(64px + 0.8rem);
+    }
+}
+
+/* The brand links to the hub now; the drawer on phones keeps the entry. */
+@media screen and (min-width: 76.25em) {
+    .cl-header ~ .md-container .md-nav__item:has(> .md-nav__link[href="https://cpp-linter.github.io/"]) {
+        display: none;
+    }
+}

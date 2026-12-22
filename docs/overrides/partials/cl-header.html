@@ -1,0 +1,49 @@
+{#-
+  The parts of the header that every cpp-linter docs site shows. main.html
+  renders them on this site; javascripts/shared.js carries them to the other
+  docs sites, so a change to nav in mkdocs.yml reaches all of them.
+
+  Import it "with context", because it reads nav and config. base is empty on
+  this site, where links are relative; the script passes site_url for absolute
+  ones.
+-#}
+
+{% macro href(path, base="") -%}
+  {{ base ~ path if base else path | url }}
+{%- endmacro %}
+
+{% macro brand(base="") -%}
+  <a class="cl-brand" href="{{ href(nav.homepage.url, base) }}">
+    <img src="{{ href(config.theme.logo, base) }}" alt="" width="38" height="38">
+    <span>{{ config.site_name }}</span>
+  </a>
+{%- endmacro %}
+
+{#- One link per top-level nav entry; a section links to its first page. -#}
+{% macro links(base="", current="") -%}
+  {% for item in nav.items if not item.is_homepage %}
+    {%- set target = item.children | first if item.children else item %}
+    <a href="{{ href(target.url, base) }}"{% if item.active or item.title == current %} aria-current="true"{% endif %}>{{ item.title }}</a>
+  {% endfor %}
+{%- endmacro %}
+
+{% macro buttons(base="") -%}
+  <a class="cl-btn cl-btn--line cl-header__wide" href="{{ config.repo_url }}">
+    GitHub <span class="cl-ico">{% include ".icons/octicons/link-external-16.svg" %}</span>
+  </a>
+  <a class="cl-btn cl-btn--ink cl-header__wide" href="{{ href('sponsor/', base) }}">
+    <span class="cl-ico">{% include ".icons/octicons/heart-16.svg" %}</span> Sponsor
+  </a>
+{%- endmacro %}
+
+{#- The phone menu of pages without Material's navigation drawer. -#}
+{% macro menu(base="") -%}
+  <details class="cl-menu">
+    <summary aria-label="Menu">{% include ".icons/material/menu.svg" %}</summary>
+    <div class="cl-menu__panel">
+      {{ links(base) }}
+      <a href="{{ config.repo_url }}">GitHub</a>
+      <a href="{{ href('sponsor/', base) }}">Sponsor</a>
+    </div>
+  </details>
+{%- endmacro %}

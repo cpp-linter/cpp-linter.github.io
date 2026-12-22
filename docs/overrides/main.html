@@ -85,6 +85,45 @@
 {% endblock %}
 
 {#-
+  The header, in place of Material's header and tabs. The other docs sites get
+  the same one from javascripts/shared.js, which is also loaded here for its
+  table labels. Search, the light/dark toggle and the drawer are Material's.
+-#}
+
+{% block header %}
+  {% import "partials/cl-header.html" as cl with context %}
+  <header class="md-header cl-header" data-md-component="header">
+    <nav class="md-header__inner cl-header__inner" aria-label="{{ lang.t('header') }}">
+      {{ cl.brand() }}
+      <div class="cl-nav">{{ cl.links() }}</div>
+      <div class="cl-header__actions">
+        {% if config.theme.palette and not config.theme.palette is mapping %}
+          {% include "partials/palette.html" %}
+          {% include "partials/javascripts/palette.html" %}
+        {% endif %}
+        {% if "material/search" in config.plugins %}
+          {% set search = config.plugins["material/search"] | attr("config") %}
+          {% if search.enabled %}
+            <label class="md-header__button md-icon" for="__search" aria-label="{{ lang.t('search.placeholder') }}">
+              {% include ".icons/material/magnify.svg" %}
+            </label>
+            {% include "partials/search.html" %}
+          {% endif %}
+        {% endif %}
+        {{ cl.buttons() }}
+        {% block header_menu %}
+          <label class="md-header__button md-icon" for="__drawer" aria-label="Menu">
+            {% include ".icons/material/menu.svg" %}
+          </label>
+        {% endblock %}
+      </div>
+    </nav>
+  </header>
+{% endblock %}
+
+{% block tabs %}{% endblock %}
+
+{#-
   Copying a code block is how a reader takes cpp-linter into a project, so each
   copy is sent to Google Analytics as a copy_code event. snippet names the
   section the block is in (the id of the nearest heading above it, or the
@@ -94,6 +133,7 @@
 
 {% block scripts %}
   {{ super() }}
+  <script src="{{ 'javascripts/shared.js' | url }}"></script>
   {% if config.extra.analytics %}
     <script>
       document.addEventListener("click", function (event) {

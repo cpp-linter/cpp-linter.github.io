@@ -29,9 +29,11 @@ nav:
 theme:
   name: material
   custom_dir: docs/overrides
+  # Rendered like a page: it holds the header, with the links of nav above.
+  static_templates:
+    - javascripts/shared.js
   features:
     - navigation.tabs
-    - navigation.tabs.sticky
     - navigation.top
     - navigation.sections
     - navigation.indexes
