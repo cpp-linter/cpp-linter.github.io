@@ -41,7 +41,7 @@ The same tools run outside the action too. The pre-commit hooks in
 [cpp-linter-hooks](https://github.com/cpp-linter/cpp-linter-hooks) take the same version number
 (the clang-tidy hook covers LLVM 13 to 23). The [cpp-linter](https://pypi.org/project/cpp-linter/)
 CLI runs from a script or another CI system, installs the clang tools it needs, and posts to
-GitHub, GitLab, Gitea and Forgejo. On a laptop, `clang-tools` installs the binaries.
+GitHub, GitLab, Gitea and Forgejo. Locally, `clang-tools` installs the binaries.
 
 ## Which clang-format or clang-tidy action should I use?
 

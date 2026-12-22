@@ -105,7 +105,7 @@ Every wheel:
 - is published from GitHub Actions with PyPI Trusted Publishing, with an attestation that names
   the commit it was built from.
 
-Pin the tools next to the rest of your development dependencies, and every laptop and CI job runs
+Pin the tools next to the rest of your development dependencies, and every local run and CI job uses
 the same version:
 
 ```toml title="pyproject.toml"
