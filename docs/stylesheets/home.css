@@ -34,6 +34,8 @@
     --cl-on-night-2: #a9adb6;
     --cl-on-night-3: #7c818a;
     --cl-code-fg: #e6e7ea;
+    /* text on yellow, which is as light in the dark mode */
+    --cl-on-yellow: #0d0f14;
     --cl-station-bg: #ffffff;
     --cl-station-fg: #0d0f14;
     --cl-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -294,6 +296,15 @@
     font-size: 0.85em;
 }
 
+/* code as typed: without this, JetBrains Mono joins == and ++ into one sign */
+.cl-home :is(code, pre),
+.cl-chip,
+.cl-diff,
+.cl-suggestion,
+.cl-review__file {
+    font-variant-ligatures: none;
+}
+
 /* Hero */
 
 .cl-hero {
@@ -328,23 +339,23 @@
     font-family: var(--cl-display);
     font-size: clamp(33px, 3.83vw + 18px, 64px);
     font-weight: 780;
-    line-height: 1.03;
+    line-height: 1.14;
     letter-spacing: -0.025em;
 }
 
 .cl-circled {
     position: relative;
     display: inline-block;
-    padding: 0 0.12em;
     white-space: nowrap;
 }
 
+/* around the text and clear of the line above */
 .cl-circled__ring {
     position: absolute;
-    top: -0.19em;
-    left: -0.25em;
-    width: calc(100% + 0.53em);
-    height: calc(100% + 0.38em);
+    top: 0;
+    left: -0.44em;
+    width: calc(100% + 0.8em);
+    height: calc(100% + 0.16em);
     overflow: visible;
 }
 
@@ -360,25 +371,11 @@
     position: relative;
 }
 
-.cl-circled__check {
-    position: absolute;
-    top: -0.56em;
-    right: -0.78em;
-    width: 1em;
-    height: 0.81em;
-    overflow: visible;
-}
-
-.cl-circled__check path,
 .cl-visual__check path {
     fill: none;
     stroke: var(--cl-green);
     stroke-linecap: round;
     stroke-linejoin: round;
-}
-
-.cl-circled__check path {
-    stroke-width: 10;
 }
 
 .cl-lead {
@@ -650,6 +647,12 @@
     line-height: 1.5;
 }
 
+.cl-comment__body .cl-comment__finding {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
 .cl-comment__body code {
     padding: 1px 5px;
     background: var(--cl-inline);
@@ -777,7 +780,6 @@
  */
 @media (prefers-reduced-motion: no-preference) {
     .cl-hero .cl-circled__ring path,
-    .cl-hero .cl-circled__check path,
     .cl-visual__ring path,
     .cl-visual__check path {
         animation: cl-draw 1s cubic-bezier(0.6, 0, 0.3, 1) both;
@@ -786,11 +788,6 @@
     .cl-hero .cl-circled__ring path {
         animation-duration: 0.8s;
         animation-delay: 0.3s;
-    }
-
-    .cl-hero .cl-circled__check path {
-        animation-duration: 0.35s;
-        animation-delay: 1.05s;
     }
 
     .cl-visual__ring path {
@@ -959,7 +956,6 @@
 .cl-tool__code {
     display: flex;
     align-items: center;
-    white-space: pre-line;
     box-sizing: border-box;
     min-height: 62px;
     margin-top: auto;
@@ -970,7 +966,16 @@
     font-family: var(--cl-mono);
     font-size: 12.5px;
     line-height: 1.55;
-    overflow-wrap: anywhere;
+}
+
+/* the second line of a command is indented */
+.cl-tool__code > span {
+    padding-left: 2ch;
+    text-indent: -2ch;
+}
+
+.cl-part {
+    white-space: nowrap;
 }
 
 /* One version, every step */
@@ -1052,7 +1057,7 @@
     padding: 3px 8px;
     background: var(--cl-yellow);
     border-radius: 6px;
-    color: var(--cl-ink);
+    color: var(--cl-on-yellow);
     font-family: var(--cl-mono);
     font-size: 12px;
     font-weight: 600;
@@ -1233,7 +1238,7 @@
     padding: 3px 10px;
     background: var(--cl-yellow);
     border-radius: 999px;
-    color: var(--cl-ink);
+    color: var(--cl-on-yellow);
     font-size: 12px;
     font-weight: 700;
 }
@@ -1490,8 +1495,11 @@
 }
 
 .cl-code--shell {
-    font-variant-ligatures: none;
     line-height: 26px;
+}
+
+.cl-line {
+    display: block;
 }
 
 .cl-code .c {
@@ -2001,6 +2009,17 @@
         padding: 18px;
         font-size: 12.5px;
         line-height: 21px;
+    }
+
+    /* long commands wrap before the package, with an indent */
+    .cl-line {
+        padding-left: 4ch;
+        text-indent: -4ch;
+        white-space: normal;
+    }
+
+    .cl-line .s {
+        white-space: nowrap;
     }
 }
 

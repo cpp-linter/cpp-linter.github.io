@@ -582,6 +582,8 @@ a.md-annotation__index {
  * Material's header on the others. home.css uses the tokens and buttons too.
  */
 :root {
+    /* Raise this together with stylesVersion in shared.js when the header changes. */
+    --cl-styles: 1;
     --cl-paper: #ffffff;
     --cl-surface: #ffffff;
     --cl-line: #e8e8eb;
@@ -861,6 +863,7 @@ a.md-annotation__index {
      */
     [data-md-toggle="search"]:not(:checked) ~ .cl-header .md-search__form {
         overflow: hidden;
+        overflow: clip; /* unlike hidden, focus with the Tab key cannot scroll it */
     }
 
     .cl-header .md-search__input {
@@ -955,10 +958,19 @@ a.md-annotation__index {
 
 /*
  * Until shared.js has replaced it, Material's header keeps the height of the new
- * one, so the page below does not move.
+ * one, so the page below does not move, and its content stays hidden, so readers
+ * do not see one header turn into another. It shows after 2s if the script fails.
  */
 .md-header:not(.cl-header) .md-header__inner {
     height: 76px;
+    visibility: hidden;
+    animation: cl-header-fallback 0s 2s forwards;
+}
+
+@keyframes cl-header-fallback {
+    to {
+        visibility: visible;
+    }
 }
 
 /* Material leaves room for its 48px header above a heading that a link jumps to,

@@ -11,5 +11,12 @@
 {% endblock %}
 
 {% block content %}
-  <h1>404 - Not found</h1>
+  <h1>This page does not exist</h1>
+  <p>The link may be old, or the page may have moved. Search the site, or start from one of these:</p>
+  <ul>
+    <li><a href="{{ 'getting-started/' | url }}">Get started</a>: add cpp-linter to a repository</li>
+    <li><a href="https://cpp-linter.github.io/cpp-linter-action/">cpp-linter-action docs</a>: inputs, outputs and permissions</li>
+    <li><a href="{{ 'packages/' | url }}">Packages</a>: clang tools for pip, npm, Homebrew and Docker</li>
+  </ul>
+  <p><a class="md-button md-button--primary" href="{{ config.site_url }}">Go to the home page</a></p>
 {% endblock %}

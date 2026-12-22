@@ -13,9 +13,16 @@
  *    its header with class="top".
  * 2. Tables: the cells of install tables get their column's name, which
  *    shared.css shows when it stacks the rows on phones.
+ *
+ * Browsers cache shared.css and this file separately, for 10 minutes. A page can
+ * thus get this file with an older shared.css, which has no styles for the
+ * header. The script then loads the current one first.
  */
 (function () {
   "use strict";
+
+  // Raise this together with --cl-styles in shared.css when the header changes.
+  var stylesVersion = 1;
 
   var parts = {
     brand: {{ cl.brand(site) | tojson }},
@@ -77,6 +84,7 @@
     var github = header.querySelector('a[href^="https://github.com/"]');
     var inner = build(github && github.href);
     inner.querySelector(".cl-header__actions").insertAdjacentHTML("beforeend", parts.menu);
+    if (github) inner.querySelector('.cl-menu a[href="{{ config.repo_url }}"]').href = github.href;
     header.className = "cl-header cl-header--plain";
     header.replaceChildren(inner);
     // Such a page follows the system's color scheme, without a toggle.
@@ -100,11 +108,37 @@
     table.setAttribute("data-cl-stack", "");
   }
 
-  function run() {
+  // Newer styles are fine too: this file can be the older one in the cache.
+  function hasStyles() {
+    var root = getComputedStyle(document.documentElement);
+    return Number(root.getPropertyValue("--cl-styles")) >= stylesVersion;
+  }
+
+  // Calls done once the page has the styles of this version. If they can't be
+  // loaded, it is never called and the page keeps its own header.
+  function withStyles(done) {
+    if (hasStyles()) return done();
+    var cached = document.querySelector('link[rel="stylesheet"][href*="stylesheets/shared.css"]');
+    if (!cached) return;
+    var current = cached.cloneNode();
+    current.href = cached.href.split("?")[0] + "?v=" + stylesVersion;
+    current.onload = function () {
+      if (!hasStyles()) return;
+      cached.remove();
+      done();
+    };
+    cached.after(current);
+  }
+
+  function upgradeHeader() {
     var material = document.querySelector(".md-header:not(.cl-header)");
     var plain = document.querySelector("header.top");
     if (material) upgradeMaterial(material);
     else if (plain) upgradePlain(plain);
+  }
+
+  function run() {
+    withStyles(upgradeHeader);
     document.querySelectorAll(".cl-stack table, table.install").forEach(labelTable);
   }
 
