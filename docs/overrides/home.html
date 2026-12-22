@@ -1,8 +1,8 @@
 {% extends "main.html" %}
 
 {#-
-  The home page has its own header, sections and footer; every other page
-  keeps the standard Material layout. home.css is only loaded on this page.
+  The home page has its own sections and footer; every other page keeps the
+  standard Material layout under the same header (main.html). home.css is only loaded on this page.
 -#}
 
 {% block extrahead %}
@@ -10,63 +10,11 @@
   <link rel="stylesheet" href="{{ 'stylesheets/home.css' | url }}">
 {% endblock %}
 
-{% block header %}
-  {% set links = [
-    ("Docs", "getting-started/" | url),
-    ("Playground", "playground/" | url),
-    ("Why cpp-linter", "why-cpp-linter/" | url),
-    ("Blog", "blog/" | url),
-    ("Community", "discussion/" | url),
-  ] %}
-  <header class="md-header cl-header" data-md-component="header">
-    <nav class="md-header__inner cl-header__inner" aria-label="{{ lang.t('header') }}">
-      <a class="cl-brand" href="{{ nav.homepage.url | url }}">
-        <img src="{{ config.theme.logo | url }}" alt="" width="38" height="38">
-        <span>{{ config.site_name }}</span>
-      </a>
-      <div class="cl-nav">
-        {% for label, href in links %}
-          <a href="{{ href }}">{{ label }}</a>
-        {% endfor %}
-      </div>
-      <div class="cl-header__actions">
-        {#- The light/dark toggle of the docs pages. Without it the home page
-            would stay light even when the system or the reader picked dark. -#}
-        {% if config.theme.palette and not config.theme.palette is mapping %}
-          {% include "partials/palette.html" %}
-          {% include "partials/javascripts/palette.html" %}
-        {% endif %}
-        {% if "material/search" in config.plugins %}
-          {% set search = config.plugins["material/search"] | attr("config") %}
-          {% if search.enabled %}
-            <label class="md-header__button md-icon" for="__search" aria-label="{{ lang.t('search.placeholder') }}">
-              {% include ".icons/material/magnify.svg" %}
-            </label>
-            {% include "partials/search.html" %}
-          {% endif %}
-        {% endif %}
-        <a class="cl-btn cl-btn--line cl-header__wide" href="{{ config.repo_url }}">
-          GitHub <span class="cl-ico">{% include ".icons/octicons/link-external-16.svg" %}</span>
-        </a>
-        <a class="cl-btn cl-btn--ink cl-header__wide" href="{{ 'sponsor/' | url }}">
-          <span class="cl-ico">{% include ".icons/octicons/heart-16.svg" %}</span> Sponsor
-        </a>
-        <details class="cl-menu">
-          <summary aria-label="Menu">{% include ".icons/material/menu.svg" %}</summary>
-          <div class="cl-menu__panel">
-            {% for label, href in links %}
-              <a href="{{ href }}">{{ label }}</a>
-            {% endfor %}
-            <a href="{{ config.repo_url }}">GitHub</a>
-            <a href="{{ 'sponsor/' | url }}">Sponsor</a>
-          </div>
-        </details>
-      </div>
-    </nav>
-  </header>
+{#- This page has no navigation drawer, so its phone menu lists the links. -#}
+{% block header_menu %}
+  {% import "partials/cl-header.html" as cl with context %}
+  {{ cl.menu() }}
 {% endblock %}
-
-{% block tabs %}{% endblock %}
 
 {% block hero %}
   {% set arrow %}<span class="cl-ico">{% include ".icons/material/arrow-right.svg" %}</span>{% endset %}
@@ -350,7 +298,7 @@
               <span class="cl-fake-btn cl-fake-btn--primary cl-fake-btn--end">Commit suggestion</span>
             </div>
             <div class="cl-outcome__title">
-              <h3 class="cl-h3">Pull Request Review</h3>
+              <h3 class="cl-h3">clang-tidy suggestions</h3>
               <code class="cl-inline-code">pr-review</code>
             </div>
             <p>Set pr-review: true and clang-tidy's fixes for lines in the diff are posted in a pull request review, as suggested changes under each diagnostic. Needs pull-requests: write, so pull requests from forks get annotations only.</p>
@@ -365,7 +313,7 @@
               <span class="cl-fake-btn cl-fake-btn--primary cl-fake-btn--end">Commit suggestion</span>
             </div>
             <div class="cl-outcome__title">
-              <h3 class="cl-h3">Pull Request Review</h3>
+              <h3 class="cl-h3">clang-format suggestions</h3>
               <code class="cl-inline-code">pr-review</code>
             </div>
             <p>clang-format's fixes for lines in the diff go into the same review, as suggested changes you commit in one click.</p>

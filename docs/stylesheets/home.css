@@ -5,30 +5,21 @@
  * page. Yellow (the logo's circle) is a signal, not a surface: the circle around
  * the headline, the square before each section label, the line through the
  * "pin the same LLVM version" band and the underline of text links. Green (the
- * logo's check) means passed. Every color is a token here, set again for the
- * slate scheme below, so the page follows the light and dark modes of the docs.
- * The light and dark page colors match the ones in shared.css.
+ * logo's check) means passed. Every color is a token, set again for the slate
+ * scheme below, so the page follows the light and dark modes of the docs. The
+ * header, its buttons and the tokens they use (page, ink, lines, fonts) are in
+ * shared.css, because every cpp-linter docs site has the same header.
  */
 
 :root {
-    --cl-paper: #ffffff;
     --cl-band: #f7f7f8;
     --cl-soft: #f7f7f8;
-    --cl-surface: #ffffff;
     --cl-card: #ffffff;
-    --cl-line: #e8e8eb;
-    --cl-line-strong: #d9dade;
-    --cl-line-hover: #a8abb2;
-    --cl-ink: #0d0f14;
-    --cl-ink-2: #454a54;
-    --cl-muted: #6b7079;
     --cl-faint: #8b9098;
     --cl-primary: #0d0f14;
     --cl-on-primary: #ffffff;
-    --cl-deep: #2a2e36;
     --cl-primary-tint: #f2f2f4;
     --cl-inline: #f2f2f4;
-    --cl-yellow: #ffc20a;
     --cl-green: #40b385;
     --cl-green-text: #1a7f52;
     --cl-red-text: #b42318;
@@ -45,29 +36,16 @@
     --cl-code-fg: #e6e7ea;
     --cl-station-bg: #ffffff;
     --cl-station-fg: #0d0f14;
-    /* shadows are this color at some opacity */
-    --cl-shade: 13, 15, 20;
-    --cl-display: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
-    --cl-text: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --cl-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 [data-md-color-scheme="slate"] {
-    --cl-paper: #0b0d11;
     --cl-band: #0f1216;
     --cl-soft: #15181d;
-    --cl-surface: #15181d;
     --cl-card: #121519;
-    --cl-line: #22262d;
-    --cl-line-strong: #2d323a;
-    --cl-line-hover: #4a505b;
-    --cl-ink: #eeeff1;
-    --cl-ink-2: #b3b7bf;
-    --cl-muted: #8b909a;
     --cl-faint: #6e737c;
     --cl-primary: #eeeff1;
     --cl-on-primary: #0b0d11;
-    --cl-deep: #ffffff;
     --cl-primary-tint: #1c2026;
     --cl-inline: #1c2026;
     --cl-green-text: #5fd3a0;
@@ -79,7 +57,6 @@
     --cl-night: #050608;
     --cl-station-bg: #15181d;
     --cl-station-fg: #ffc20a;
-    --cl-shade: 0, 0, 0;
 }
 
 .md-container {
@@ -91,40 +68,31 @@
     display: none;
 }
 
+/* the header is as wide as the sections below it */
+@media screen and (min-width: 76.25em) {
+    .md-header .cl-header__inner {
+        max-width: 1248px;
+        padding: 0 24px;
+    }
+}
+
 .cl-home,
-.cl-header,
 .cl-footer {
     font-family: var(--cl-text);
     -webkit-font-smoothing: antialiased;
 }
 
 .cl-home a,
-.cl-header a,
 .cl-footer a {
     text-decoration: none;
 }
 
 .cl-home a:focus-visible,
-.cl-header a:focus-visible,
 .cl-footer a:focus-visible,
-.cl-copy:focus-visible,
-.cl-menu > summary:focus-visible {
+.cl-copy:focus-visible {
     outline: 2px solid var(--cl-primary);
     outline-offset: 3px;
     border-radius: 8px;
-}
-
-.cl-ico {
-    display: inline-flex;
-    flex-shrink: 0;
-    width: 1.05em;
-    height: 1.05em;
-}
-
-.cl-ico svg {
-    width: 100%;
-    height: 100%;
-    fill: currentcolor;
 }
 
 .cl-ico--green {
@@ -146,232 +114,7 @@
     padding: 0 24px;
 }
 
-/* Header */
-
-.cl-header {
-    background: var(--cl-paper);
-    color: var(--cl-ink);
-    border-bottom: 1px solid var(--cl-line);
-    box-shadow: none;
-}
-
-.cl-header.md-header--shadow {
-    box-shadow: 0 10px 24px -22px rgba(var(--cl-shade), 0.6);
-}
-
-.cl-header__inner {
-    box-sizing: border-box;
-    max-width: 1248px;
-    height: 76px;
-    margin: 0 auto;
-    padding: 0 24px;
-    gap: 24px;
-}
-
-.cl-brand {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    gap: 12px;
-    color: var(--cl-ink);
-    font-family: var(--cl-display);
-    font-size: 23px;
-    font-weight: 760;
-    letter-spacing: -0.01em;
-}
-
-.cl-brand:hover {
-    color: var(--cl-ink);
-}
-
-.cl-brand img {
-    width: 38px;
-    height: 38px;
-}
-
-.cl-nav {
-    display: flex;
-    flex: 1;
-    justify-content: center;
-    gap: 32px;
-}
-
-.cl-nav a {
-    color: var(--cl-ink-2);
-    font-size: 16px;
-    font-weight: 560;
-    white-space: nowrap;
-}
-
-.cl-nav a:hover {
-    color: var(--cl-ink);
-}
-
-.cl-header__actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-left: auto;
-}
-
-.cl-header .md-header__button {
-    margin: 0;
-    color: var(--cl-ink);
-}
-
-.cl-menu {
-    display: none;
-    position: relative;
-}
-
-.cl-menu > summary {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    color: var(--cl-ink);
-    cursor: pointer;
-    list-style: none;
-}
-
-.cl-menu > summary::-webkit-details-marker {
-    display: none;
-}
-
-.cl-menu > summary svg {
-    width: 24px;
-    height: 24px;
-    fill: currentcolor;
-}
-
-.cl-menu__panel {
-    position: absolute;
-    top: calc(100% + 12px);
-    right: 0;
-    z-index: 5;
-    display: flex;
-    flex-direction: column;
-    min-width: 240px;
-    padding: 8px;
-    background: var(--cl-surface);
-    border: 1px solid var(--cl-line);
-    border-radius: 14px;
-    box-shadow: 0 24px 50px -24px rgba(var(--cl-shade), 0.45);
-}
-
-.cl-menu__panel a {
-    padding: 12px 14px;
-    border-radius: 10px;
-    color: var(--cl-ink);
-    font-size: 16px;
-    font-weight: 560;
-}
-
-.cl-menu__panel a:hover {
-    background: var(--cl-paper);
-    color: var(--cl-ink);
-}
-
-/*
- * Material's search box, restyled for the light header: a 44px icon button
- * that opens into a search field over the navigation.
- */
-@media screen and (min-width: 60em) {
-    .cl-header .md-search {
-        width: 44px;
-        height: 44px;
-        padding: 0;
-    }
-
-    .cl-header .md-search__inner {
-        position: absolute;
-        top: 0;
-        right: 0;
-        z-index: 3;
-        float: none;
-        width: 44px;
-        padding: 0;
-    }
-
-    [data-md-toggle="search"]:checked ~ .cl-header .md-search__inner {
-        width: 560px;
-    }
-
-    .cl-header .md-search__form,
-    .cl-header .md-search__form:hover {
-        box-sizing: border-box;
-        height: 44px;
-        background: var(--cl-surface);
-        border: 1px solid var(--cl-line-strong);
-        border-radius: 12px;
-    }
-
-    [data-md-toggle="search"]:checked ~ .cl-header .md-search__form {
-        border-radius: 12px 12px 0 0;
-    }
-
-    /*
-     * Closed, the form is a 44px button, but the input and the suggestion
-     * layer keep Material's padding and are 88px wide. Clip them so they do
-     * not cover the GitHub button next to it.
-     */
-    [data-md-toggle="search"]:not(:checked) ~ .cl-header .md-search__form {
-        overflow: hidden;
-    }
-
-    .cl-header .md-search__input {
-        color: var(--cl-ink);
-        font-family: var(--cl-text);
-        font-size: 15px;
-        cursor: pointer;
-    }
-
-    .cl-header .md-search__input::placeholder {
-        color: transparent;
-    }
-
-    [data-md-toggle="search"]:checked ~ .cl-header .md-search__input {
-        cursor: text;
-    }
-
-    [data-md-toggle="search"]:checked ~ .cl-header .md-search__input::placeholder {
-        color: var(--cl-muted);
-    }
-
-    .cl-header .md-search__input + .md-search__icon,
-    [data-md-toggle="search"]:checked ~ .cl-header .md-search__input + .md-search__icon {
-        color: var(--cl-ink-2);
-    }
-
-    .cl-header .md-search__icon[for="__search"] {
-        top: 9px;
-        left: 9px;
-    }
-
-    .cl-header .md-search__output {
-        top: 43px;
-    }
-}
-
 /* Buttons and links */
-
-.cl-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    box-sizing: border-box;
-    height: 44px;
-    padding: 0 16px;
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1;
-    white-space: nowrap;
-    transition: background-color 0.2s, border-color 0.2s;
-}
 
 .cl-btn--lg {
     height: 56px;
@@ -389,27 +132,6 @@
 }
 
 .cl-btn--primary:hover {
-    background: var(--cl-deep);
-}
-
-.cl-btn--line,
-.cl-btn--line:hover {
-    background: var(--cl-surface);
-    border: 1px solid var(--cl-line-strong);
-    color: var(--cl-ink);
-}
-
-.cl-btn--line:hover {
-    border-color: var(--cl-line-hover);
-}
-
-.cl-btn--ink,
-.cl-btn--ink:hover {
-    background: var(--cl-ink);
-    color: var(--cl-paper);
-}
-
-.cl-btn--ink:hover {
     background: var(--cl-deep);
 }
 
@@ -2004,14 +1726,6 @@
 /* Smaller screens */
 
 @media screen and (max-width: 1199px) {
-    .cl-nav {
-        display: none;
-    }
-
-    .cl-menu {
-        display: block;
-    }
-
     .cl-tools {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -2078,26 +1792,6 @@
 }
 
 @media screen and (max-width: 759px) {
-    .cl-header__wide {
-        display: none;
-    }
-
-    .cl-header__inner {
-        height: 64px;
-        padding: 0 12px 0 20px;
-        gap: 4px;
-    }
-
-    .cl-brand {
-        gap: 10px;
-        font-size: 20px;
-    }
-
-    .cl-brand img {
-        width: 32px;
-        height: 32px;
-    }
-
     .cl-wrap {
         padding: 0 20px;
     }

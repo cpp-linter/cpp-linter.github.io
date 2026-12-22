@@ -109,6 +109,9 @@ the npm packages, asdf and the Homebrew tap use the same
 download page links every file, shows which versions LLVM, PyPI, conda-forge and Homebrew
 have, and explains how to check a download.
 
+<!-- markdownlint-disable-next-line MD033 -->
+<div class="cl-stack" markdown>
+
 | Package | LLVM | Runs on | Install |
 | --- | --- | --- | --- |
 | [clang-tools](https://cpp-linter.github.io/clang-tools-pip/) | 12 to 23 | Linux, macOS, Windows | `pip install clang-tools`, then `clang-tools install clang-format clang-tidy --version 21` |
@@ -117,6 +120,8 @@ have, and explains how to check a download.
 | [Homebrew tap](https://github.com/cpp-linter/homebrew-tap) | 19 to 23 | macOS only | `brew install cpp-linter/tap/clang-format@21` |
 | [Static binaries](https://cpp-linter.github.io/clang-tools-static-binaries/) | 12 to 23 | Linux, macOS, Windows on x86-64 and ARM64 | download one file from the download page |
 | [Docker images](https://github.com/cpp-linter/clang-tools-docker) | 7 to 23 | Docker on x86-64 and ARM64 | `docker pull ghcr.io/cpp-linter/clang-tools:21` |
+
+</div>
 
 The static binaries include clang-format, clang-tidy, clang-query, clang-apply-replacements,
 clang-include-cleaner and clangd (LLVM 18 and later), clang-scan-deps, llvm-cov, llvm-profdata

@@ -142,6 +142,9 @@ clang-tools install clang-format clang-tidy --version 21
 
 ## Other package managers
 
+<!-- markdownlint-disable-next-line MD033 -->
+<div class="cl-stack" markdown>
+
 | Package | LLVM | Runs on | Install |
 | --- | --- | --- | --- |
 | [npm packages](https://github.com/cpp-linter/clang-tools-npm) | 12 to 23 | Linux, macOS, Windows on x86-64 and ARM64 | `npm install --save-dev @cpp-linter/clang-format@21 @cpp-linter/clang-tidy@21` |
@@ -149,6 +152,8 @@ clang-tools install clang-format clang-tidy --version 21
 | [asdf plugin](https://github.com/cpp-linter/asdf-clang-tools) | 12 to 23 | wherever asdf runs | `asdf plugin add clang-format https://github.com/cpp-linter/asdf-clang-tools.git` |
 | [Docker images](https://github.com/cpp-linter/clang-tools-docker) | 7 to 23 | Docker on x86-64 and ARM64 | `docker pull ghcr.io/cpp-linter/clang-tools:21` |
 | [Static binaries](https://cpp-linter.github.io/clang-tools-static-binaries/) | 12 to 23 | Linux, macOS, Windows on x86-64 and ARM64 | one file from the download page |
+
+</div>
 
 ## One build behind every package
 
