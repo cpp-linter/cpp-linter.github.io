@@ -18,7 +18,7 @@ reports what it finds in the job log and as annotations on the pull request, and
 fixes as review suggestions. It reads the repository's `.clang-format` and `.clang-tidy` files.
 Set the same LLVM version in each tool, and local runs and CI use the same major release.
 
-One-minute video: [What is cpp-linter?](https://www.youtube.com/watch?v=M5opX7uyT-s)
+One-minute video: [What is cpp-linter?](https://www.youtube.com/watch?v=oZfp7CaETbo)
 
 ## Pick where the checks run
 
