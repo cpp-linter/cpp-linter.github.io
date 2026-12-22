@@ -31,15 +31,12 @@
           <h1 class="cl-hero__title">
             C/C++ pull requests<br>
             that arrive<br>
-            <span class="cl-circled"><svg class="cl-circled__ring" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M 318 10 C 236 -4, 92 0, 36 22 C -4 38, 4 84, 108 92 C 214 100, 378 90, 394 56 C 402 36, 384 20, 350 12"/></svg><span class="cl-circled__text">already checked</span><svg class="cl-circled__check" viewBox="0 0 64 52" aria-hidden="true"><path pathLength="1" d="M 6 28 L 22 44 L 58 6"/></svg></span>.
+            <span class="cl-circled"><svg class="cl-circled__ring" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M 318 10 C 236 -4, 92 0, 36 22 C -4 38, 4 84, 108 92 C 214 100, 378 90, 394 56 C 402 36, 384 20, 350 12"/></svg><span class="cl-circled__text">already checked</span></span>
           </h1>
           <p class="cl-lead">
-            cpp-linter runs clang-format and clang-tidy on the files each pull
-            request changes and reports what it finds in the job log and as
-            annotations on the pull request. Turn on reviews and the fixes arrive
-            as suggestions you commit in one click. Set the same LLVM version in
-            the workflow and the pre-commit hooks, and laptops and CI use the
-            same major release.
+            cpp-linter runs clang-format and clang-tidy on the lines each pull
+            request changes, and can post fixes you commit in one click. Pin one
+            LLVM version for CI, pre-commit hooks and laptops.
           </p>
           <div class="cl-actions">
             <a class="cl-btn cl-btn--primary cl-btn--lg" href="{{ 'getting-started/' | url }}">Add it to a repository {{ arrow }}</a>
@@ -49,8 +46,8 @@
           </div>
           <ul class="cl-proof">
             <li>{{ check }} Used by 1,000+ repositories</li>
-            <li>{{ check }} Linux, macOS and Windows runners</li>
-            <li>{{ check }} Free and open source</li>
+            <li>{{ check }} Linux, macOS, Windows</li>
+            <li>{{ check }} Open source</li>
           </ul>
         </div>
 
@@ -74,8 +71,8 @@
                 <span class="cl-comment__bot">bot</span>
               </div>
               <div class="cl-comment__body">
-                <p><strong>clang-tidy diagnostics</strong></p>
-                <p>use nullptr <span class="cl-comment__check">[modernize-use-nullptr]</span></p>
+                <p class="cl-comment__finding"><img class="cl-mark" src="{{ 'm/w.png' | url }}" alt="" width="18" height="18"><span><strong>Warning</strong>: <span class="cl-comment__check">modernize-use-nullptr</span></span></p>
+                <p>use nullptr</p>
                 <div class="cl-suggestion">
                   <div class="cl-suggestion__title">Suggested change</div>
                   <div class="cl-diff__line cl-diff__line--del"><span class="cl-diff__mark">−</span><span class="cl-diff__code">  char *end = 0;</span></div>
@@ -92,7 +89,7 @@
           <div class="cl-fixchip">
             <span class="cl-fixchip__icon">{% include ".icons/material/check-bold.svg" %}</span>
             <span class="cl-fixchip__text">
-              <code>style: apply clang-format fixes</code>
+              <code><span class="cl-part">style: apply clang-format</span> <span class="cl-part">and clang-tidy fixes</span></code>
               <span>auto-fix pushed 1 commit<span class="cl-hide-sm"> · 2 files</span></span>
             </span>
           </div>
@@ -100,29 +97,30 @@
       </div>
     </section>
 
+    {#- A command breaks only between the parts listed in "code". -#}
     {% set tools = [
       {
         "title": "On every pull request", "name": "cpp-linter-action", "icon": "octicons/git-pull-request-24",
         "text": "Comments on the pull request, annotates the diff and fails the step on findings. Set pr-review: true for fixes you commit in one click. Linux, macOS and Windows runners.",
-        "code": "uses: cpp-linter/cpp-linter-action@v3",
+        "code": ["uses: cpp-linter/", "cpp-linter-action@v3"],
         "href": "https://cpp-linter.github.io/cpp-linter-action/", "cta": "Read the docs",
       },
       {
         "title": "Before every commit", "name": "cpp-linter-hooks", "icon": "octicons/git-commit-24",
         "text": "pre-commit hooks that pip-install the clang-format and clang-tidy version you pin, on every developer's machine. clang-tidy wheels cover LLVM 13 to 23.",
-        "code": "args: [--style=file, --version=21]",
+        "code": ["args: [--style=file, ", "--version=21]"],
         "href": "https://github.com/cpp-linter/cpp-linter-hooks", "cta": "View on GitHub",
       },
       {
         "title": "Locally or in other CI", "name": "cpp-linter", "icon": "octicons/terminal-24",
         "text": "The command behind the action. Run it locally or in other CI: it installs the clang tools it needs, comments on GitLab, Gitea and Forgejo too, and exits 1 on findings with --strict.",
-        "code": "pip install cpp-linter",
+        "code": ["pip install cpp-linter"],
         "href": "https://cpp-linter.github.io/cpp-linter-rs/", "cta": "Read the docs",
       },
       {
         "title": "Just the clang tools", "name": "clang-tools", "icon": "octicons/package-24",
         "text": "clang-format, clang-tidy and the LLVM tools around them, for LLVM 12 to 23, from PyPI, npm, Homebrew, asdf or Docker.",
-        "code": "pip install clang-tools\nclang-tools install clang-format clang-tidy --version 21",
+        "code": ["pip install clang-tools"],
         "href": "https://cpp-linter.github.io/clang-tools-pip/", "cta": "Read the docs",
       },
     ] %}
@@ -143,7 +141,7 @@
               <h3 class="cl-h3">{{ tool.title }}</h3>
               <p class="cl-tool__name">{{ tool.name }}</p>
               <p class="cl-tool__text">{{ tool.text }}</p>
-              <code class="cl-tool__code">{{ tool.code }}</code>
+              <code class="cl-tool__code"><span>{% for part in tool.code %}<span class="cl-part">{{ part }}</span><wbr>{% endfor %}</span></code>
               <a class="cl-link" href="{{ tool.href }}">{{ tool.cta }} {{ arrow }}</a>
             </article>
           {% endfor %}
@@ -195,6 +193,13 @@
       ("llvm-cov", "llvm-cov and llvm-profdata, for source-based code coverage.", "LLVM 12–23", "llvm-cov"),
       ("ccache-bin", "ccache, the compiler cache, from ccache's own release binaries.", "ccache 4", "ccache-bin"),
     ] %}
+    {% set shell = [
+      ("PyPI: pip, uv, pipx", "pip install", '"llvm-cov==21.*"'),
+      ("", "uv tool install", '"clang-apply-replacements==21.*"'),
+      ("npm", "npm install -D", "@cpp-linter/clang-tidy@21"),
+      ("Homebrew", "brew install", "cpp-linter/tap/clang-format@21"),
+      ("Docker", "docker pull", "ghcr.io/cpp-linter/clang-tools:21"),
+    ] %}
     <section class="cl-band cl-band--white" id="packages">
       <div class="cl-wrap">
         <div class="cl-pkg">
@@ -211,17 +216,15 @@
           </div>
           <div class="cl-window">
             <div class="cl-window__bar">
-              <span class="cl-window__file">LLVM 22 from four package managers</span>
+              <span class="cl-window__file">LLVM 21 from four package managers</span>
             </div>
-<pre class="cl-code cl-code--shell"><span class="c"># PyPI: pip, uv, pipx</span>
-<span class="p">$</span> pip install <span class="s">"llvm-cov==22.*"</span>
-<span class="p">$</span> uv tool install <span class="s">"clang-include-cleaner==22.*"</span>
-<span class="c"># npm</span>
-<span class="p">$</span> npm install -D <span class="s">@cpp-linter/clang-tidy@22</span>
-<span class="c"># Homebrew</span>
-<span class="p">$</span> brew install <span class="s">cpp-linter/tap/clang-format@22</span>
-<span class="c"># Docker</span>
-<span class="p">$</span> docker pull <span class="s">ghcr.io/cpp-linter/clang-tools:22</span></pre>
+{#- One span per line, with no line break between them, so that a long command wraps with an indent. -#}
+<pre class="cl-code cl-code--shell">
+{%- for comment, command, package in shell -%}
+{%- if comment %}<span class="cl-line c"># {{ comment }}</span>{% endif -%}
+<span class="cl-line"><span class="p">$</span> {{ command }} <span class="s">{{ package }}</span></span>
+{%- endfor -%}
+</pre>
           </div>
         </div>
         <div class="cl-wheels">
@@ -453,7 +456,7 @@
           <p class="cl-footer__label">Tools</p>
           <a href="https://cpp-linter.github.io/cpp-linter-action/">GitHub Action</a>
           <a href="https://github.com/cpp-linter/cpp-linter-hooks">pre-commit hooks</a>
-          <a href="https://cpp-linter.github.io/cpp-linter/">Python CLI</a>
+          <a href="https://cpp-linter.github.io/cpp-linter-rs/">cpp-linter CLI</a>
           <a href="https://cpp-linter.github.io/clang-tools-pip/">clang-tools</a>
           <a href="{{ 'packages/#python-wheels' | url }}">Python wheels</a>
           <a href="https://cpp-linter.github.io/clang-tools-static-binaries/">Static binaries</a>
