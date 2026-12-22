@@ -29,8 +29,6 @@ version is the tool's version, so `pip install "llvm-cov==22.*"` installs llvm-c
 
 -   **clang-include-cleaner** <span class="cl-range">LLVM 22–23</span>
 
-    ---
-
     Finds unused and missing `#include` directives in C and C++ files.
 
     ```bash
@@ -41,8 +39,6 @@ version is the tool's version, so `pip install "llvm-cov==22.*"` installs llvm-c
     [GitHub](https://github.com/cpp-linter/wheels/tree/main/packages/clang-include-cleaner)
 
 -   **clang-apply-replacements** <span class="cl-range">LLVM 16–23</span>
-
-    ---
 
     Applies the fixes clang-tidy exports to your source files.
 
@@ -55,8 +51,6 @@ version is the tool's version, so `pip install "llvm-cov==22.*"` installs llvm-c
 
 -   **llvm-cov** <span class="cl-range">LLVM 12–23</span>
 
-    ---
-
     `llvm-cov` and `llvm-profdata`, for clang's source-based code coverage.
 
     ```bash
@@ -67,8 +61,6 @@ version is the tool's version, so `pip install "llvm-cov==22.*"` installs llvm-c
     [GitHub](https://github.com/cpp-linter/wheels/tree/main/packages/llvm-cov)
 
 -   **clangd-bin** <span class="cl-range">LLVM 18–23</span>
-
-    ---
 
     `clangd`, the C and C++ language server, for editors and coding agents.
 
@@ -81,8 +73,6 @@ version is the tool's version, so `pip install "llvm-cov==22.*"` installs llvm-c
 
 -   **ccache-bin** <span class="cl-range">ccache 4</span>
 
-    ---
-
     `ccache`, the C and C++ compiler cache, from ccache's own release binaries.
 
     ```bash
@@ -93,8 +83,6 @@ version is the tool's version, so `pip install "llvm-cov==22.*"` installs llvm-c
     [GitHub](https://github.com/cpp-linter/wheels/tree/main/packages/ccache-bin)
 
 -   **include-what-you-use** <span class="cl-range">IWYU 0.27</span>
-
-    ---
 
     Tells you which `#include` lines a file needs, with `iwyu_tool.py` and `fix_includes.py`.
 
