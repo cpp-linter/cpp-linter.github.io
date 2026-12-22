@@ -990,3 +990,80 @@ a.md-annotation__index {
         display: none;
     }
 }
+
+/*
+ * Tables that list install commands: on phones each row is a block, with the
+ * name of the column in front of every value, so commands get the full width.
+ * shared.js labels the cells and marks the table; without it the table scrolls.
+ */
+@media screen and (max-width: 44.9375em) {
+    :is(.scroll, .md-typeset__scrollwrap, .md-typeset__table):has(table[data-cl-stack]) {
+        display: block;
+        overflow: visible;
+        padding: 0;
+        margin-inline: 0;
+    }
+
+    table[data-cl-stack][data-cl-stack] {
+        display: block;
+        overflow: visible;
+        border: 0;
+        border-top: 1px solid var(--cl-line);
+        border-radius: 0;
+        font-size: inherit;
+        box-shadow: none;
+    }
+
+    /* on the download page, the heading above already draws a line */
+    .scroll > table[data-cl-stack][data-cl-stack] {
+        border-top: 0;
+    }
+
+    table[data-cl-stack] thead {
+        display: none;
+    }
+
+    table[data-cl-stack] tbody {
+        display: block;
+    }
+
+    table[data-cl-stack] tbody tr[class],
+    table[data-cl-stack] tbody tr {
+        display: block;
+        padding: 1.2em 0;
+        background: none;
+        border-bottom: 1px solid var(--cl-line);
+        box-shadow: none;
+    }
+
+    table[data-cl-stack][data-cl-stack] tbody td {
+        position: relative;
+        display: block;
+        min-width: 0;
+        padding: 0.25em 0 0.25em 7.4em;
+        border: 0;
+        text-align: start;
+    }
+
+    /* the first cell names the row */
+    table[data-cl-stack][data-cl-stack] tbody td:first-child {
+        padding: 0 0 0.35em;
+        font-size: 1.1em;
+        font-weight: 700;
+    }
+
+    table[data-cl-stack] td[data-label]::before {
+        position: absolute;
+        top: 0.45em;
+        left: 0;
+        color: var(--cl-muted);
+        content: attr(data-label);
+        font-size: 0.8em;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    table[data-cl-stack] td code {
+        overflow-wrap: anywhere;
+    }
+}

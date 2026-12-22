@@ -40,11 +40,52 @@
 
 .md-typeset .compare table:not([class]) th,
 .md-typeset .compare table:not([class]) td {
-    padding: 0.75em 0.6em;
+    padding: 0.75em 0.5em;
 }
 
 .md-typeset .compare table:not([class]) td:first-child {
     font-weight: 600;
+}
+
+/* keep workflow_run and pull_request_target in one piece */
+.md-typeset .compare table:not([class]) code {
+    padding: 0 0.2em;
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+/* our own column, lightly tinted */
+.md-typeset .compare table:not([class]) :is(th, td):nth-child(2) {
+    background-color: var(--md-default-bg-color);
+    background-image: linear-gradient(#ffc20a14, #ffc20a14);
+}
+
+/* On phones and tablets the comparison scrolls sideways: the first column stays
+ * in place, and columns are wide enough to keep words whole. */
+@media screen and (max-width: 76.234375em) {
+    .md-typeset .compare table:not([class]) {
+        overflow: visible;
+        font-size: 0.7rem;
+    }
+
+    .md-typeset .compare table:not([class]) :is(th, td) {
+        min-width: 8.6rem;
+    }
+
+    .md-typeset .compare table:not([class]) :is(th, td):first-child {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        width: 7.2rem;
+        min-width: 7.2rem;
+        background-color: var(--md-default-bg-color);
+        box-shadow: 1px 0 0 var(--cl-line);
+    }
+
+    /* the scroll area starts at the edge of the screen; so does the column */
+    .md-typeset .compare .md-typeset__table {
+        padding-left: 0;
+    }
 }
 
 /* Packages page: the numbers under the title */
