@@ -22,7 +22,7 @@
   "use strict";
 
   // Raise this together with --cl-styles in shared.css when the header changes.
-  var stylesVersion = "1";
+  var stylesVersion = 1;
 
   var parts = {
     brand: {{ cl.brand(site) | tojson }},
@@ -84,6 +84,7 @@
     var github = header.querySelector('a[href^="https://github.com/"]');
     var inner = build(github && github.href);
     inner.querySelector(".cl-header__actions").insertAdjacentHTML("beforeend", parts.menu);
+    if (github) inner.querySelector('.cl-menu a[href="{{ config.repo_url }}"]').href = github.href;
     header.className = "cl-header cl-header--plain";
     header.replaceChildren(inner);
     // Such a page follows the system's color scheme, without a toggle.
@@ -107,9 +108,10 @@
     table.setAttribute("data-cl-stack", "");
   }
 
+  // Newer styles are fine too: this file can be the older one in the cache.
   function hasStyles() {
     var root = getComputedStyle(document.documentElement);
-    return root.getPropertyValue("--cl-styles").trim() === stylesVersion;
+    return Number(root.getPropertyValue("--cl-styles")) >= stylesVersion;
   }
 
   // Calls done once the page has the styles of this version. If they can't be
