@@ -8,8 +8,9 @@
  *
  * 1. Header: a docs site built with Material gets the header of
  *    cpp-linter.github.io in place of its own. Its search box, light/dark toggle
- *    and drawer button are moved over, not rebuilt, so they keep working. A page
- *    without Material marks its header with class="top".
+ *    and drawer button are moved over, not rebuilt, so they keep working, and
+ *    the drawer gets the links of the navigation. A page without Material marks
+ *    its header with class="top".
  * 2. Tables: the cells of install tables get their column's name, which
  *    shared.css shows when it stacks the rows on phones.
  */
@@ -50,6 +51,26 @@
     inner.classList.add("md-header__inner");
     old.replaceWith(inner);
     header.classList.add("cl-header");
+    extendDrawer(inner);
+  }
+
+  // On small screens the navigation is hidden, and the drawer has only the pages
+  // of its own site. List the website's links after the drawer's link to it.
+  function extendDrawer(inner) {
+    var home = document.querySelector('.md-nav--primary .md-nav__link[href="{{ site }}"]');
+    var item = home && home.closest(".md-nav__item");
+    if (!item) return;
+    var links = inner.querySelectorAll(".cl-nav a, .cl-btn--ink");
+    Array.prototype.slice.call(links).reverse().forEach(function (link) {
+      var entry = document.createElement("li");
+      var copy = document.createElement("a");
+      entry.className = "md-nav__item cl-drawer-link";
+      copy.className = "md-nav__link";
+      copy.href = link.href;
+      copy.textContent = link.textContent.trim();
+      entry.appendChild(copy);
+      item.after(entry);
+    });
   }
 
   function upgradePlain(header) {

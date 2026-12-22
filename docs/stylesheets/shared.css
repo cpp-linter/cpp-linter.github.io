@@ -555,6 +555,7 @@ a.md-annotation__index {
 
 [data-md-color-scheme="slate"] .md-nav__source {
     background-color: #07080b;
+    color: #eeeff1;
 }
 
 @media screen and (min-width: 60em) {
@@ -984,8 +985,17 @@ a.md-annotation__index {
     }
 }
 
-/* The brand links to the hub now; the drawer on phones keeps the entry. */
+/* The brand and the navigation link to the hub's pages; only the drawer on small
+ * screens keeps these entries. shared.js adds the ones after the first. */
+@media screen and (max-width: 76.234375em) {
+    .md-nav__item.cl-drawer-link > .md-nav__link {
+        padding-inline-start: 1.6rem;
+        color: var(--cl-ink-2);
+    }
+}
+
 @media screen and (min-width: 76.25em) {
+    .cl-drawer-link,
     .cl-header ~ .md-container .md-nav__item:has(> .md-nav__link[href="https://cpp-linter.github.io/"]) {
         display: none;
     }
