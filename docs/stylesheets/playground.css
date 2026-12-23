@@ -11,7 +11,7 @@
 
 .cl-pg {
     --cl-pg-line: var(--md-default-fg-color--lightest);
-    --cl-pg-add: #48b8882e;
+    --cl-pg-add: #40b3852e;
     --cl-pg-add-sign: #2f7a5a;
     --cl-pg-del: #e5534b24;
     --cl-pg-del-sign: #b4352e;
