@@ -36,7 +36,7 @@
           <p class="cl-lead">
             cpp-linter runs clang-format and clang-tidy on the lines each pull
             request changes, and can post fixes you commit in one click. Pin one
-            LLVM version for CI, pre-commit hooks and laptops.
+            LLVM version for CI, pre-commit hooks and local runs.
           </p>
           <div class="cl-actions">
             <a class="cl-btn cl-btn--primary cl-btn--lg" href="{{ 'getting-started/' | url }}">Add it to a repository {{ arrow }}</a>
@@ -97,6 +97,24 @@
       </div>
     </section>
 
+    {#- The poster links to YouTube. The script at the end of this block plays the video in place;
+        nothing loads from YouTube before the click. -#}
+    <section class="cl-band cl-video" id="video">
+      <div class="cl-wrap cl-video__grid">
+        <div class="cl-video__frame">
+          <a class="cl-video__play" href="https://www.youtube.com/watch?v=uDvcwuVJyj4" data-video="uDvcwuVJyj4" aria-label="Play the video: What is cpp-linter? (1 minute)">
+            <img src="{{ 'static/intro-video.webp' | url }}" alt="" width="1520" height="855" loading="lazy">
+            <span class="cl-video__button">{% include ".icons/material/play.svg" %}</span>
+          </a>
+        </div>
+        <div>
+          <p class="cl-eyebrow">In one minute</p>
+          <h2 class="cl-h2">What is cpp-linter?</h2>
+          <p class="cl-sub">One missing = and the train doors never open. See where cpp-linter catches it: locally, at the commit, or in the pull request.</p>
+        </div>
+      </div>
+    </section>
+
     {#- A command breaks only between the parts listed in "code". -#}
     {% set tools = [
       {
@@ -150,7 +168,7 @@
     </section>
 
     {% set stations = [
-      ("octicons/device-desktop-24", "On your laptop", "clang-tools", "--version 21", "Install clang-format and clang-tidy by LLVM version with pip, Homebrew or asdf, or run them from a Docker image."),
+      ("octicons/device-desktop-24", "Locally", "clang-tools", "--version 21", "Install clang-format and clang-tidy by LLVM version with pip, Homebrew or asdf, or run them from a Docker image."),
       ("octicons/git-commit-24", "Before each commit", "cpp-linter-hooks", "--version=21", "pre-commit runs them on the files you staged."),
       ("octicons/git-pull-request-24", "On the pull request", "cpp-linter-action", "version: '21'", "Checks the files the pull request changes and annotates the findings."),
       ("octicons/terminal-24", "In other CI", "cpp-linter", "--version=21", "The same checks as one command, which installs LLVM 21 if it is missing."),
@@ -440,6 +458,19 @@
     </section>
 
   </div>
+  <script>
+    document.querySelector(".cl-video__play").addEventListener("click", function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      var player = document.createElement("iframe");
+      player.src = "https://www.youtube-nocookie.com/embed/" + this.dataset.video + "?autoplay=1&rel=0";
+      player.title = "What is cpp-linter?";
+      player.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+      player.referrerPolicy = "strict-origin-when-cross-origin";
+      this.replaceWith(player);
+      player.focus();
+    });
+  </script>
 {% endblock %}
 
 {% block content %}{% endblock %}
@@ -475,6 +506,7 @@
           <p class="cl-footer__label">Community</p>
           <a href="{{ config.repo_url }}">GitHub</a>
           <a href="https://github.com/cpp-linter/cpp-linter/discussions">Discussions</a>
+          <a href="https://www.youtube.com/@cpp-linter">YouTube</a>
           <a href="{{ 'sponsor/' | url }}">Sponsor</a>
         </nav>
       </div>

@@ -16,7 +16,9 @@ description: clang-format and clang-tidy for C and C++ pull requests, pre-commit
 cpp-linter runs clang-format and clang-tidy on the C and C++ files a pull request changes. It
 reports what it finds in the job log and as annotations on the pull request, and can post the
 fixes as review suggestions. It reads the repository's `.clang-format` and `.clang-tidy` files.
-Set the same LLVM version in each tool, and laptops and CI run the same major release.
+Set the same LLVM version in each tool, and local runs and CI use the same major release.
+
+One-minute video: [What is cpp-linter?](https://www.youtube.com/watch?v=uDvcwuVJyj4)
 
 ## Pick where the checks run
 

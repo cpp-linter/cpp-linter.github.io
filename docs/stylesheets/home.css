@@ -898,6 +898,88 @@
     }
 }
 
+/* Intro video */
+
+.cl-video {
+    padding-top: 24px;
+}
+
+.cl-video__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 64px;
+    align-items: center;
+}
+
+.cl-video__frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 30px 70px -34px rgba(var(--cl-shade), 0.45);
+}
+
+/* the border lies on top: around the player, it would make the box wider than 16:9 */
+.cl-video__frame::after {
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--cl-line);
+    border-radius: inherit;
+    content: "";
+    pointer-events: none;
+}
+
+.cl-video__play {
+    position: relative;
+    display: block;
+    height: 100%;
+}
+
+.cl-video__play img,
+.cl-video__frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* a hair larger than the frame, so that rounding leaves no black line at the edges */
+.cl-video__frame iframe {
+    transform: scale(1.006);
+}
+
+/* .cl-home .cl-video__play, to win over ".cl-home a:focus-visible"; the frame clips an outer ring */
+.cl-home .cl-video__play:focus-visible {
+    outline-offset: -4px;
+    border-radius: 20px;
+}
+
+/* below the ground line, so that it doesn't cover the open doors */
+.cl-video__button {
+    position: absolute;
+    top: 88%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 11.5%;
+    max-width: 76px;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: #0d0f14;
+    border-radius: 50%;
+    color: #ffc20a;
+    transition: transform 0.2s ease;
+}
+
+.cl-video__button svg {
+    width: 52%;
+    fill: currentColor;
+}
+
+.cl-video__play:hover .cl-video__button {
+    transform: scale(1.08);
+}
+
 /* Tools */
 
 .cl-tools {
@@ -1760,9 +1842,14 @@
 
 @media screen and (max-width: 999px) {
     .cl-intro,
+    .cl-video__grid,
     .cl-start {
         grid-template-columns: minmax(0, 1fr);
         gap: 20px;
+    }
+
+    .cl-video__grid {
+        gap: 32px;
     }
 
     .cl-start {
@@ -1810,6 +1897,14 @@
 
     .cl-band {
         padding: 56px 0;
+    }
+
+    .cl-video {
+        padding-top: 12px;
+    }
+
+    .cl-video__frame {
+        border-radius: 12px;
     }
 
     .cl-chip {
