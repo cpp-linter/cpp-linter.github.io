@@ -245,7 +245,7 @@ function renderCommands() {
   ].join("\n");
   // scripts/update-versions.py keeps this rev at the latest release.
   ui.cmdHooks.textContent = `- repo: https://github.com/cpp-linter/cpp-linter-hooks
-  rev: v1.11.0
+  rev: v1.11.1
   hooks:
     - id: clang-format
       args: [--style=${style}, --version=${v}]`;
