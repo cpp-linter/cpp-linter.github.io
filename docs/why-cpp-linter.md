@@ -161,7 +161,7 @@ comment instead. If you need review suggestions on fork pull requests, stay with
 
 ```yaml title="After"
 - repo: https://github.com/cpp-linter/cpp-linter-hooks
-  rev: v1.11.1
+  rev: v1.12.0
   hooks:
     - id: clang-format
       args: [--style=file, --version=21]
