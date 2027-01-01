@@ -76,9 +76,10 @@ repos:
 ```
 
 Run `pre-commit install` once in each clone. `--version=21` installs the newest 21.x wheel;
-clang-tidy wheels cover LLVM 13 to 23. The clang-tidy hook needs a `compile_commands.json`, which
-it looks for in `build/` and a few other directories; leave it out if you only run clang-tidy in
-CI. [Set up a clang-format pre-commit hook](blog/posts/2026-09-20-clang-format-pre-commit-hook.md)
+clang-tidy wheels cover LLVM 13 to 23. The clang-tidy hook needs a
+[`compile_commands.json`](compilation-database.md), which it looks for in `build/` and a few other
+directories; leave it out if you only run clang-tidy in CI.
+[Set up a clang-format pre-commit hook](blog/posts/2026-09-20-clang-format-pre-commit-hook.md)
 walks through the whole setup.
 
 ## Locally or in other CI

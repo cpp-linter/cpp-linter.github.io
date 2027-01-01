@@ -50,8 +50,9 @@ cpp-linter --version=21 --style=file --tidy-checks='' \
 - `--style=file` and `--tidy-checks=''` use your `.clang-format` and `.clang-tidy`.
 - Only the lines the branch adds or changes are reported. Add
   `--lines-changed-only=false --files-changed-only=true` to check the whole of each changed file.
-- clang-tidy needs a `compile_commands.json` to find your include paths and flags. Build it
-  before the script runs and add `--database=build` (the directory that holds it).
+- clang-tidy needs a [`compile_commands.json`](compilation-database.md) to find your include
+  paths and flags. Build it before the script runs and add `--database=build` (the directory that
+  holds it).
 - `--strict` makes cpp-linter exit with 1 when a check fails, which fails the job.
 
 Run it on your machine first, from a branch of your repository:
