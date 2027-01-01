@@ -14,6 +14,7 @@ nav:
   - Docs:
       - Get started: getting-started.md
       - Packages: packages.md
+      - Compilation database: compilation-database.md
       - Other CI: other-ci.md
       - AI coding agents: ai-coding-agents.md
   - Playground: playground.md
